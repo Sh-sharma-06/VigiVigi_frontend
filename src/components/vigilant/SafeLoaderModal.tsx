@@ -226,13 +226,13 @@ export function SafeLoaderModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-deep nice-scroll max-h-[88vh] w-[calc(100%-2rem)] max-w-[680px] overflow-y-auto rounded-3xl border-white/[0.14] text-[#eef0f3]">
+      <DialogContent className="glass-deep nice-scroll max-h-[88vh] w-[calc(100%-2rem)] max-w-[680px] overflow-y-auto rounded-3xl border-[#c8a2c8]/25 text-[#e5e1ec]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-lg text-[#eef0f3]">
-            <Code2 size={17} className="text-[#9ba0f5]" />
+          <DialogTitle className="flex items-center gap-2 text-lg text-[#e5e1ec]">
+            <Code2 size={17} className="text-[#c8a2c8]" />
             Safe-Loader & Auto-Repair
           </DialogTitle>
-          <DialogDescription className="text-[#eef0f3]/55">{r.title}</DialogDescription>
+          <DialogDescription className="text-[#e5e1ec]/55">{r.title}</DialogDescription>
         </DialogHeader>
 
         <div className="flex min-w-0 flex-col gap-4">
@@ -251,16 +251,16 @@ export function SafeLoaderModal({
           <div className="rounded-2xl border border-white/[0.12] bg-white/[0.03] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Wrench size={14} className="text-[#9ba0f5]" />
-                <span className="text-[13px] font-semibold text-[#eef0f3]">
+                <Wrench size={14} className="text-[#c8a2c8]" />
+                <span className="text-[13px] font-semibold text-[#e5e1ec]">
                   Live AST Code &amp; .keras Auto-Repair
                 </span>
               </div>
               <button
                 onClick={() => setShowRepair((v) => !v)}
-                className="btn-glass inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#eef0f3]/85"
+                className="btn-glass inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#e5e1ec]/85"
               >
-                <Sparkles size={12} className="text-[#9ba0f5]" />
+                <Sparkles size={12} className="text-[#c8a2c8]" />
                 {showRepair ? "Hide repair studio" : "Open repair studio"}
               </button>
             </div>
@@ -272,7 +272,7 @@ export function SafeLoaderModal({
                   onChange={(e) => setDraftCode(e.target.value)}
                   rows={5}
                   spellCheck={false}
-                  className="w-full rounded-xl border border-white/[0.12] bg-black/40 p-3 font-mono text-[12px] leading-5 text-[#eef0f3] outline-none focus:border-[#9ba0f5]/60"
+                  className="w-full rounded-xl border border-white/[0.12] bg-black/40 p-3 font-mono text-[12px] leading-5 text-[#e5e1ec] outline-none focus:border-[#c8a2c8]/60"
                   placeholder="Paste any Python loader script here..."
                 />
 
@@ -286,7 +286,7 @@ export function SafeLoaderModal({
                     {repairing ? "Patching AST…" : "Auto-Repair Python AST"}
                   </button>
 
-                  <label className="btn-glass inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#eef0f3]/85">
+                  <label className="btn-glass inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#e5e1ec]/85">
                     <Upload size={12} />
                     Repair .py or .keras file
                     <input
@@ -303,7 +303,7 @@ export function SafeLoaderModal({
                   <button
                     onClick={convertSafetensors}
                     disabled={repairing}
-                    className="btn-glass inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#eef0f3]/85"
+                    className="btn-glass inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#e5e1ec]/85"
                   >
                     <Zap size={12} className="text-amber-300" />
                     Convert → .safetensors
@@ -330,7 +330,7 @@ export function SafeLoaderModal({
                 {attestBadge && (
                   <div className="rounded-xl border border-emerald-300/25 bg-emerald-400/[0.06] p-2.5 text-[11px] text-emerald-200">
                     <p className="font-semibold">Signed receipt downloaded · Markdown badge copied to clipboard:</p>
-                    <code className="mt-1 block break-all font-mono text-[#eef0f3]/80">{attestBadge}</code>
+                    <code className="mt-1 block break-all font-mono text-[#e5e1ec]/80">{attestBadge}</code>
                   </div>
                 )}
 
@@ -348,7 +348,7 @@ export function SafeLoaderModal({
                       {(repairRes.changes_count ?? 0) === 1 ? "" : "es"}
                     </div>
                     {repairRes.changes && repairRes.changes.length > 0 && (
-                      <ul className="space-y-1 text-[11.5px] text-[#eef0f3]/80">
+                      <ul className="space-y-1 text-[11.5px] text-[#e5e1ec]/80">
                         {repairRes.changes.map((c, idx) => (
                           <li key={idx} className="font-mono">
                             L{c.line} · <span className="text-emerald-200">{c.rule}</span> — {c.detail}
@@ -357,7 +357,7 @@ export function SafeLoaderModal({
                       </ul>
                     )}
                     {repairRes.unified_diff && (
-                      <pre className="nice-scroll max-h-48 overflow-auto rounded-lg bg-black/45 p-2.5 font-mono text-[11px] leading-5 text-[#eef0f3]/90">
+                      <pre className="nice-scroll max-h-48 overflow-auto rounded-lg bg-black/45 p-2.5 font-mono text-[11px] leading-5 text-[#e5e1ec]/90">
                         {repairRes.unified_diff}
                       </pre>
                     )}
@@ -368,19 +368,19 @@ export function SafeLoaderModal({
           </div>
 
           {/* Agentic AI Triage (Ollama) + Real Dynamic Sandbox (bwrap + strace) */}
-          <div className="rounded-2xl border border-[#9ba0f5]/25 bg-[#9ba0f5]/[0.05] p-4">
+          <div className="rounded-2xl border border-[#c8a2c8]/25 bg-[#c8a2c8]/[0.05] p-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles size={14} className="text-[#9ba0f5]" />
-              <span className="text-[13px] font-semibold text-[#eef0f3]">
+              <Sparkles size={14} className="text-[#c8a2c8]" />
+              <span className="text-[13px] font-semibold text-[#e5e1ec]">
                 Agentic Triage &amp; Isolated Sandbox
               </span>
               <div className="ml-auto flex flex-wrap gap-2">
                 <button
                   onClick={runTriageAgent}
                   disabled={agentBusy !== null}
-                  className="btn-glass inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#eef0f3]"
+                  className="btn-glass inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#e5e1ec]"
                 >
-                  {agentBusy === "triage" ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} className="text-[#9ba0f5]" />}
+                  {agentBusy === "triage" ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} className="text-[#c8a2c8]" />}
                   AI Triage (Qwen 2.5)
                 </button>
                 <button
@@ -402,7 +402,7 @@ export function SafeLoaderModal({
                 <button
                   onClick={runThreatHunt}
                   disabled={agentBusy !== null}
-                  className="btn-glass inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#eef0f3]/85"
+                  className="btn-glass inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#e5e1ec]/85"
                 >
                   {agentBusy === "hunt" ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} className="text-sky-300" />}
                   HF Threat Hunt
@@ -412,11 +412,11 @@ export function SafeLoaderModal({
 
             {triageOut?.ok && triageOut.triage && (
               <div className="mt-3 rounded-xl border border-white/[0.1] bg-black/35 p-3 text-xs">
-                <div className="flex items-center justify-between font-mono text-[11px] text-[#9ba0f5]">
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#c8a2c8]">
                   <span>{triageOut.triage.classification} ({triageOut.triage.confidence}% conf)</span>
                   <span className="opacity-60">{triageOut.engine} · {triageOut.latency_ms}ms</span>
                 </div>
-                <p className="mt-1.5 text-[#eef0f3]/85">{triageOut.triage.summary}</p>
+                <p className="mt-1.5 text-[#e5e1ec]/85">{triageOut.triage.summary}</p>
                 <p className="mt-1 text-emerald-200/85">→ {triageOut.triage.recommended_action}</p>
               </div>
             )}
@@ -427,9 +427,9 @@ export function SafeLoaderModal({
                   <span className={sandboxOut.verdict.includes("MALICIOUS") ? "font-bold text-rose-300" : "font-bold text-emerald-300"}>
                     {sandboxOut.verdict}
                   </span>
-                  <span className="text-[#eef0f3]/50">{sandboxOut.runtime} · {sandboxOut.latency_ms}ms</span>
+                  <span className="text-[#e5e1ec]/50">{sandboxOut.runtime} · {sandboxOut.latency_ms}ms</span>
                 </div>
-                <p className="mt-1 text-[#eef0f3]/75">
+                <p className="mt-1 text-[#e5e1ec]/75">
                   Canaries hit: {sandboxOut.canary_hits?.length ? sandboxOut.canary_hits.join(", ") : "0 / 3"} ·
                   Execve: {sandboxOut.suspicious_execve?.length ?? 0} ·
                   Sockets: {sandboxOut.network_connects?.length ?? 0}
@@ -442,8 +442,8 @@ export function SafeLoaderModal({
                   <span>PR Ready · {prOut.branch} (copied to clipboard)</span>
                   <span className="opacity-60">{prOut.latency_ms}ms</span>
                 </div>
-                <p className="mt-1 font-semibold text-[#eef0f3]">{prOut.pr_title}</p>
-                <pre className="nice-scroll mt-1.5 max-h-32 overflow-auto rounded bg-black/40 p-2 font-mono text-[10.5px] text-[#eef0f3]/80">{prOut.unified_diff}</pre>
+                <p className="mt-1 font-semibold text-[#e5e1ec]">{prOut.pr_title}</p>
+                <pre className="nice-scroll mt-1.5 max-h-32 overflow-auto rounded bg-black/40 p-2 font-mono text-[10.5px] text-[#e5e1ec]/80">{prOut.unified_diff}</pre>
               </div>
             )}
 
@@ -453,7 +453,7 @@ export function SafeLoaderModal({
                   <span>Ruleset Check: {huntOut.ruleset_validation.decision}</span>
                   <span className="opacity-60">{huntOut.latency_ms}ms</span>
                 </div>
-                <p className="mt-1 text-[#eef0f3]/80">
+                <p className="mt-1 text-[#e5e1ec]/80">
                   Corpus FP: {huntOut.ruleset_validation.false_positives}/{huntOut.ruleset_validation.corpus_benign_checked} ({huntOut.ruleset_validation.false_positive_rate_pct}%) · Live HF risky repos spotted: {huntOut.hf_scanned_repos}
                 </p>
               </div>
@@ -471,7 +471,7 @@ export function SafeLoaderModal({
             </div>
           )}
 
-          {r.note && <p className="text-xs leading-5 text-[#eef0f3]/50">{r.note}</p>}
+          {r.note && <p className="text-xs leading-5 text-[#e5e1ec]/50">{r.note}</p>}
         </div>
       </DialogContent>
     </Dialog>
@@ -495,14 +495,14 @@ function CodeBlock({
     <div
       className={`overflow-hidden rounded-2xl border ${
         tone === "red"
-          ? "border-[#c87a86]/25 bg-[#c87a86]/[0.06]"
+          ? "border-[#8a6394]/25 bg-[#8a6394]/[0.06]"
           : "border-emerald-300/25 bg-emerald-400/[0.06]"
       }`}
     >
       <div className="flex items-center justify-between border-b border-white/[0.08] px-3.5 py-2">
         <span
           className={`text-xs font-semibold ${
-            tone === "red" ? "text-[#d4969e]" : "text-emerald-200"
+            tone === "red" ? "text-[#bac1cc]" : "text-emerald-200"
           }`}
         >
           {label} · <span className="font-mono font-normal opacity-70">{fileName}</span>
@@ -510,7 +510,7 @@ function CodeBlock({
         {copy && <CopyButton text={code} label="Copy" />}
       </div>
       <pre
-        className="nice-scroll overflow-x-auto p-3.5 font-mono text-[12px] leading-6 text-[#e6e8ee]"
+        className="nice-scroll overflow-x-auto p-3.5 font-mono text-[12px] leading-6 text-[#e5e1ec]"
         dangerouslySetInnerHTML={{ __html: highlightPython(code) }}
       />
     </div>

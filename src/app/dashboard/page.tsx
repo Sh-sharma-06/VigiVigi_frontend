@@ -91,14 +91,14 @@ export default function Page() {
 
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-[95] grid place-items-center bg-[#050507]/55 backdrop-blur-md">
-          <div className="glass animate-pop flex flex-col items-center gap-3.5 rounded-3xl border-dashed border-white/25 px-16 py-12">
+          <div className="glass animate-pop flex flex-col items-center gap-3.5 rounded-3xl border-dashed border-[#c8a2c8]/30 px-16 py-12">
             <span className="btn-liquid grid h-16 w-16 place-items-center rounded-2xl">
               <UploadCloud size={28} />
             </span>
-            <p className="text-base font-semibold tracking-tight text-[#eef0f3]">
+            <p className="text-base font-semibold tracking-tight text-[#e5e1ec]">
               Drop anywhere to scan
             </p>
-            <p className="text-[13px] text-[#eef0f3]/55">
+            <p className="text-[13px] text-[#e5e1ec]/55">
               Your file is hashed locally in 8 MB chunks — nothing leaves the browser.
             </p>
           </div>

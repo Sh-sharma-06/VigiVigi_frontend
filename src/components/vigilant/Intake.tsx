@@ -116,7 +116,7 @@ export function IntakeModal() {
       onMouseDown={() => setOpen(false)}
     >
       <div
-        className="glass-deep animate-pop w-[min(600px,94vw)] overflow-hidden rounded-3xl text-[#eef0f3]"
+        className="glass-deep animate-pop w-[min(600px,94vw)] overflow-hidden rounded-3xl text-[#e5e1ec]"
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-label="Add a model to scan"
@@ -256,8 +256,8 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
   return (
     <div>
       <div className="flex items-center gap-2.5 border-b border-white/[0.08] bg-white/[0.03] px-5 py-4">
-        <UploadCloud size={16} className="text-[#9ba0f5]" />
-        <span className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+        <UploadCloud size={16} className="text-[#c8a2c8]" />
+        <span className="text-[15px] font-semibold tracking-tight text-[#e5e1ec]">
           Add a model to scan
         </span>
         <div className="ml-auto flex items-center gap-2">
@@ -268,8 +268,8 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                 onClick={() => setMode(m)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-all duration-200 ${
                   mode === m
-                    ? "bg-white/[0.14] text-[#eef0f3] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
-                    : "text-[#eef0f3]/45 hover:text-[#eef0f3]/80"
+                    ? "bg-white/[0.14] text-[#e5e1ec] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                    : "text-[#e5e1ec]/45 hover:text-[#e5e1ec]/80"
                 }`}
               >
                 {m === "file" ? "Local file" : "HF URL"}
@@ -277,7 +277,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <button
-            className="rounded-md p-1.5 text-[#eef0f3]/45 transition-colors duration-200 hover:bg-white/[0.08] hover:text-[#eef0f3]"
+            className="rounded-md p-1.5 text-[#e5e1ec]/45 transition-colors duration-200 hover:bg-white/[0.08] hover:text-[#e5e1ec]"
             onClick={onClose}
             aria-label="Close"
           >
@@ -296,21 +296,21 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
             >
               <input type="file" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
               {phase === "hashing" ? (
-                <Loader2 size={24} className="animate-spin text-[#7c6fe6]" />
+                <Loader2 size={24} className="animate-spin text-[#98b3d1]" />
               ) : (
-                <UploadCloud size={24} className="text-[#eef0f3]/45" />
+                <UploadCloud size={24} className="text-[#e5e1ec]/45" />
               )}
-              <span className="text-sm font-medium text-[#eef0f3]/90">
+              <span className="text-sm font-medium text-[#e5e1ec]/90">
                 {phase === "hashing" ? "Computing SHA-256 locally…" : "Drop a model file here, or click to browse"}
               </span>
-              <span className="max-w-sm text-center text-xs leading-5 text-[#eef0f3]/45">
+              <span className="max-w-sm text-center text-xs leading-5 text-[#e5e1ec]/45">
                 Hashed in 8 MB chunks right in your browser — nothing leaves your machine yet.
               </span>
             </label>
 
             {phase === "hashing" && (
               <div className="animate-fade-in mt-4">
-                <div className="mb-1.5 flex justify-between font-mono text-[11.5px] text-[#eef0f3]/50">
+                <div className="mb-1.5 flex justify-between font-mono text-[11.5px] text-[#e5e1ec]/50">
                   <span className="truncate">{fileName}</span>
                   <span>
                     {(prog.done / 1048576).toFixed(0)} / {(prog.total / 1048576).toFixed(0)} MB ·{" "}
@@ -319,7 +319,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/[0.08] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#5b5fd6] to-[#7c6fe6] shadow-[0_0_12px_rgba(124,111,230,0.5)] transition-[width] duration-100"
+                    className="h-full rounded-full bg-gradient-to-r from-[#7d9cc4] to-[#98b3d1] shadow-[0_0_12px_rgba(152,179,209,0.5)] transition-[width] duration-100"
                     style={{ width: `${prog.total ? (prog.done / prog.total) * 100 : 0}%` }}
                   />
                 </div>
@@ -340,7 +340,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                     <Zap size={12} /> Load verdict instantly
                   </button>
                   <button
-                    className="btn-glass inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#eef0f3]/85"
+                    className="btn-glass inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#e5e1ec]/85"
                     onClick={() => { forceRescan(sha); onClose(); }}
                   >
                     <RefreshCw size={12} /> Re-scan anyway
@@ -351,11 +351,11 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
 
             {phase === "ready" && (
               <div className="glass-soft animate-fade-in mt-4 rounded-2xl p-4">
-                <p className="flex items-center gap-2 text-[13px] font-semibold text-[#eef0f3]/90">
+                <p className="flex items-center gap-2 text-[13px] font-semibold text-[#e5e1ec]/90">
                   <ShieldAlert size={13.5} className="text-amber-300" /> No cache entry — first
                   scan for {fileName}
                 </p>
-                <p className="mt-1.5 break-all font-mono text-[11px] text-[#eef0f3]/45">{sha}</p>
+                <p className="mt-1.5 break-all font-mono text-[11px] text-[#e5e1ec]/45">{sha}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-2.5">
                   <button
                     className="btn-liquid inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-[13px] font-semibold"
@@ -374,7 +374,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                   >
                     <FileDown size={14} /> Start scan
                   </button>
-                  <span className="text-[11.5px] text-[#eef0f3]/40">
+                  <span className="text-[11.5px] text-[#e5e1ec]/40">
                     Verdict is simulated client-side until the real backend is wired.
                   </span>
                 </div>
@@ -384,12 +384,12 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
         ) : (
           <div>
             <div className="glass-soft flex items-center gap-2 rounded-xl px-3 py-2">
-              <Link2 size={14} className="shrink-0 text-[#eef0f3]/40" />
+              <Link2 size={14} className="shrink-0 text-[#e5e1ec]/40" />
               <input
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://huggingface.co/<org>/<repo>"
-                className="w-full bg-transparent font-mono text-[12.5px] text-[#eef0f3] outline-none placeholder:text-[#eef0f3]/30"
+                className="w-full bg-transparent font-mono text-[12.5px] text-[#e5e1ec] outline-none placeholder:text-[#e5e1ec]/30"
                 aria-label="Hugging Face repository URL"
               />
               <button
@@ -405,10 +405,10 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
             {tree && (
               <div className="animate-fade-in mt-4">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="text-xs text-[#eef0f3]/50">
+                  <span className="text-xs text-[#e5e1ec]/50">
                     {tree.length} files · SHA-256 resolved from LFS pointers
                   </span>
-                  <button onClick={toggleAll} className="btn-ghost !px-2 !py-1 text-[11.5px] text-[#eef0f3]/70 hover:text-white">
+                  <button onClick={toggleAll} className="btn-ghost !px-2 !py-1 text-[11.5px] text-[#e5e1ec]/70 hover:text-white">
                     {selectedFiles.size === tree.length ? "Deselect all" : "Select all"}
                   </button>
                 </div>
@@ -420,7 +420,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                       onClick={() => toggleFile(f.path)}
                       className={`glass-soft flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 transition-all duration-300 ease-out ${
                         selectedFiles.has(f.path)
-                          ? "border-teal-500/40 bg-teal-500/10 shadow-[inset_0_0_15px_rgba(20,184,166,0.1)]"
+                          ? "border-teal-500/40 bg-teal-500/10 shadow-[inset_0_0_15px_rgba(152,179,209,0.1)]"
                           : "border-transparent hover:bg-white/[0.06]"
                       }`}
                     >
@@ -431,24 +431,24 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                         {selectedFiles.has(f.path) && <Check size={12} strokeWidth={3} />}
                       </div>
 
-                      <span className={`min-w-0 flex-1 truncate font-mono text-[12px] transition-colors ${selectedFiles.has(f.path) ? "text-teal-50 font-bold" : "text-[#eef0f3]/85"}`}>
+                      <span className={`min-w-0 flex-1 truncate font-mono text-[12px] transition-colors ${selectedFiles.has(f.path) ? "text-teal-50 font-bold" : "text-[#e5e1ec]/85"}`}>
                         {f.path}
                       </span>
-                      <span className="hidden font-mono text-[10.5px] text-[#eef0f3]/35 sm:inline">
+                      <span className="hidden font-mono text-[10.5px] text-[#e5e1ec]/35 sm:inline">
                         {f.lfsOid.slice(0, 10)}…
                       </span>
-                      <span className="text-[11px] text-[#eef0f3]/45">
+                      <span className="text-[11px] text-[#e5e1ec]/45">
                         {f.sizeMB >= 1024 ? `${(f.sizeMB / 1024).toFixed(2)} GB` : `${f.sizeMB} MB`}
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
                           f.precheck === "malicious"
-                            ? "bg-[#c87a86]/15 text-[#d4969e]"
+                            ? "bg-[#8a6394]/15 text-[#bac1cc]"
                             : f.precheck === "review"
                               ? "bg-amber-400/15 text-amber-200"
                               : f.precheck === "safe"
                                 ? "bg-emerald-400/15 text-emerald-200"
-                                : "bg-white/[0.08] text-[#eef0f3]/55"
+                                : "bg-white/[0.08] text-[#e5e1ec]/55"
                         }`}
                       >
                         {f.precheck === "safe" ? "safe" : f.precheck}
@@ -460,14 +460,14 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                 {/* Batch Action Bar */}
                 <div className="mt-3 flex flex-col gap-2">
                   {confirmBatch ? (
-                    <div className="animate-pop glass-soft flex items-center justify-between gap-3 rounded-xl border border-teal-500/30 bg-teal-500/10 p-3 shadow-[0_0_15px_rgba(20,184,166,0.15)]">
+                    <div className="animate-pop glass-soft flex items-center justify-between gap-3 rounded-xl border border-teal-500/30 bg-teal-500/10 p-3 shadow-[0_0_15px_rgba(152,179,209,0.15)]">
                       <div className="text-[12.5px] text-teal-100">
                         <span className="font-bold">Queue {selectedFiles.size} files for scanning?</span>
                         <p className="text-[11px] text-teal-200/70 mt-0.5">They will be added to your workstation queue.</p>
                       </div>
                       <div className="flex gap-2">
                         <button onClick={() => setConfirmBatch(false)} className="btn-ghost !px-3 !py-1.5 !text-xs !border-teal-500/30 !text-teal-200 hover:!bg-teal-500/20">Cancel</button>
-                        <button onClick={executeBatchScan} className="btn-liquid !bg-teal-600 !px-4 !py-1.5 !text-xs font-bold text-white shadow-[0_0_10px_rgba(20,184,166,0.4)]">Confirm</button>
+                        <button onClick={executeBatchScan} className="btn-liquid !bg-teal-600 !px-4 !py-1.5 !text-xs font-bold text-white shadow-[0_0_10px_rgba(152,179,209,0.4)]">Confirm</button>
                       </div>
                     </div>
                   ) : (

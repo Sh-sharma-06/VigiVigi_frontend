@@ -45,78 +45,112 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   /* ---------------------------------------------------------------- */
-  /* Premium muted-glass status palettes                              */
-  /* Override Tailwind's emerald / amber so every existing            */
-  /* text-emerald-*, bg-emerald-*, border-amber-* class automatically */
-  /* renders in a sophisticated, non-traffic-light tone.             */
+  /* Status palettes — remapped onto the new 7-colour brand palette.   */
+  /* Deep Blue #0B2347 · Midnight Black #111115 · Cool Silver #BAC1CC  */
+  /* Soft Lilac #C8A2C8 · Dark Plum #482D4F · Frost Blue #98B3D1      */
+  /* Lavender Mist #E5E1EC                                             */
   /* ---------------------------------------------------------------- */
-  /* Safe — muted sky-mint (replaces AI green) */
-  --color-emerald-100: #d2e3e8;
-  --color-emerald-200: #aecdd5;
-  --color-emerald-300: #8fbac4;
-  --color-emerald-400: #6fa9b8;
-  --color-emerald-500: #5a98a6;
-  /* Review — muted champagne/sand (replaces AI yellow) */
-  --color-amber-100: #e7d9b8;
-  --color-amber-200: #d8c193;
-  --color-amber-300: #c9a86a;
-  --color-amber-400: #b8965a;
-  --color-amber-500: #a8854a;
-  /* Blocked — muted rose (replaces AI red / bright rose) */
-  --color-rose-200: #d4969e;
-  --color-rose-300: #c87a86;
-  --color-rose-400: #b86c78;
-  --color-red-300: #d4969e;
-  --color-red-400: #c87a86;
-  --color-red-500: #c87a86;
-  --color-red-600: #b86c78;
+  /* Safe — Frost Blue */
+  --color-emerald-100: #e2ecf7;
+  --color-emerald-200: #c9dcee;
+  --color-emerald-300: #aec9e2;
+  --color-emerald-400: #98b3d1;
+  --color-emerald-500: #7f9cbd;
+  /* Review — Soft Lilac */
+  --color-amber-100: #efe0ef;
+  --color-amber-200: #e0c8e0;
+  --color-amber-300: #d4b4d4;
+  --color-amber-400: #c8a2c8;
+  --color-amber-500: #b58cb5;
+  /* Blocked — Cool Silver (fills stay Dark Plum) */
+  --color-rose-200: #d8dde5;
+  --color-rose-300: #c6cdd8;
+  --color-rose-400: #aab4c2;
+  --color-red-200: #d8dde5;
+  --color-red-300: #c6cdd8;
+  --color-red-400: #aab4c2;
+  --color-red-500: #aab4c2;
+  --color-red-600: #98a3b3;
+  /* Allowlisted / skipped — Frost Blue */
+  --color-sky-300: #aec9e2;
+  --color-sky-400: #98b3d1;
+  /* Secondary accents — Soft Lilac & Dark Plum */
+  --color-fuchsia-200: #e9d7e9;
+  --color-fuchsia-300: #ddc3dd;
+  --color-fuchsia-400: #c8a2c8;
+  --color-fuchsia-500: #b58cb5;
+  --color-purple-200: #e6d2e6;
+  --color-purple-300: #d6b8d6;
+  --color-purple-400: #c8a2c8;
+  --color-violet-200: #dcc4dc;
+  --color-violet-300: #cdaecd;
+  --color-violet-400: #b58cb5;
+  --color-teal-50: #eef4fa;
+  --color-teal-100: #e2ecf7;
+  --color-teal-200: #c9dcee;
+  --color-teal-300: #aec9e2;
+  --color-teal-400: #98b3d1;
+  --color-teal-500: #8aa5c4;
+  --color-teal-600: #7d97b8;
+  --color-orange-200: #ddc3dd;
+  --color-orange-300: #d4b4d4;
+  --color-orange-400: #c8a2c8;
 }
 
 /* ------------------------------------------------------------------ */
-/* Obsidian Glass — theme tokens                                       */
-/* Absolute deep black, neutral glass, one refined indigo accent.     */
+/* Midnight palette — theme tokens                                     */
+/* Black canvas, Frost Blue + Soft Lilac accents, silver type.         */
 /* ------------------------------------------------------------------ */
 
 :root {
   --radius: 1rem;
 
-  --background: #050506;
-  --foreground: #eef0f3;
+  /* Brand palette */
+  --deep-blue: #0b2347;
+  --midnight-black: #111115;
+  --cool-silver: #bac1cc;
+  --soft-lilac: #c8a2c8;
+  --dark-plum: #482d4f;
+  --frost-blue: #98b3d1;
+  --lavender-mist: #e5e1ec;
+
+  --background: #050507;
+  --foreground: #e5e1ec;
   --card: rgba(255, 255, 255, 0.045);
-  --card-foreground: #eef0f3;
-  --popover: #0c0c10;
-  --popover-foreground: #eef0f3;
-  --primary: #8b8cf7;
-  --primary-foreground: #050506;
+  --card-foreground: #e5e1ec;
+  --popover: #111115;
+  --popover-foreground: #e5e1ec;
+  --primary: #c8a2c8;
+  --primary-foreground: #111115;
   --secondary: rgba(255, 255, 255, 0.07);
-  --secondary-foreground: #eef0f3;
+  --secondary-foreground: #e5e1ec;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: rgba(238, 240, 243, 0.55);
+  --muted-foreground: rgba(186, 193, 204, 0.58);
   --accent: rgba(255, 255, 255, 0.09);
-  --accent-foreground: #eef0f3;
-  --destructive: #c87a86;
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.11);
-  --ring: rgba(139, 140, 247, 0.5);
-  --chart-1: #9ba0f5;
-  --chart-2: #8fbac4;
-  --chart-3: #c9a86a;
-  --chart-4: rgba(255, 255, 255, 0.35);
-  --chart-5: rgba(255, 255, 255, 0.18);
+  --accent-foreground: #e5e1ec;
+  --destructive: #c6cdd8;
+  --border: rgba(152, 179, 209, 0.14);
+  --input: rgba(200, 162, 200, 0.20);
+  --ring: rgba(200, 162, 200, 0.5);
+  --chart-1: #c8a2c8;
+  --chart-2: #98b3d1;
+  --chart-3: #bac1cc;
+  --chart-4: #e5e1ec;
+  --chart-5: #6b4a74;
   --sidebar: rgba(255, 255, 255, 0.035);
-  --sidebar-foreground: #eef0f3;
-  --sidebar-primary: #8b8cf7;
-  --sidebar-primary-foreground: #050506;
+  --sidebar-foreground: #e5e1ec;
+  --sidebar-primary: #c8a2c8;
+  --sidebar-primary-foreground: #111115;
   --sidebar-accent: rgba(255, 255, 255, 0.08);
-  --sidebar-accent-foreground: #eef0f3;
-  --sidebar-border: rgba(255, 255, 255, 0.09);
-  --sidebar-ring: rgba(139, 140, 247, 0.5);
+  --sidebar-accent-foreground: #e5e1ec;
+  --sidebar-border: rgba(152, 179, 209, 0.12);
+  --sidebar-ring: rgba(200, 162, 200, 0.5);
 
   /* Semantic accent variables used by glass primitives + FX */
-  --accent: #8b8cf7;
-  --accent-soft: #9ba0f5;
-  --accent-deep: #6c6fd6;
-  --fg: #eef0f3;
+  --accent: #c8a2c8;
+  --accent-soft: #d9bcd9;
+  --accent-deep: #a87fa8;
+  --fg: #e5e1ec;
 }
 
 @layer base {
@@ -129,13 +163,13 @@
   }
   body {
     color: var(--foreground);
-    background-color: #050506;
+    background-color: #050507;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: rgba(139, 140, 247, 0.32);
-    color: #eef0f3;
+    background: rgba(200, 162, 200, 0.32);
+    color: #e5e1ec;
   }
   /* Display face for titles — Space Grotesk carries every heading,
      the body stays on Inter, metrics/code on JetBrains Mono */
@@ -149,7 +183,7 @@
   input:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid rgba(139, 140, 247, 0.55);
+    outline: 2px solid rgba(200, 162, 200, 0.55);
     outline-offset: 1px;
     border-radius: inherit;
   }
@@ -189,12 +223,12 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(30vw 30vw at 4% 0%, rgba(108, 111, 214, 0.20), transparent 68%),
-    radial-gradient(95vw 16vh at 34% 10%, rgba(108, 111, 214, 0.17), transparent 70%),
-    radial-gradient(70vw 18vh at 92% 36%, rgba(90, 152, 166, 0.14), transparent 68%),
-    radial-gradient(80vw 14vh at 42% 84%, rgba(201, 168, 106, 0.08), transparent 68%),
-    radial-gradient(26vw 26vw at 98% 96%, rgba(64, 122, 134, 0.13), transparent 70%),
-    radial-gradient(40vw 34vw at 72% 58%, rgba(88, 74, 196, 0.09), transparent 72%);
+    radial-gradient(30vw 30vw at 4% 0%, rgba(11, 35, 71, 0.55), transparent 68%),
+    radial-gradient(95vw 16vh at 34% 10%, rgba(200, 162, 200, 0.16), transparent 70%),
+    radial-gradient(70vw 18vh at 92% 36%, rgba(152, 179, 209, 0.14), transparent 68%),
+    radial-gradient(80vw 14vh at 42% 84%, rgba(72, 45, 79, 0.30), transparent 68%),
+    radial-gradient(26vw 26vw at 98% 96%, rgba(152, 179, 209, 0.12), transparent 70%),
+    radial-gradient(40vw 34vw at 72% 58%, rgba(200, 162, 200, 0.09), transparent 72%);
 }
 
 /* Randomly drifting flash dots — the ONLY animated layer in the scene.
@@ -245,60 +279,65 @@
 
 /* Frosted panel — the workhorse surface.
    The frost is PAINTED (translucent gradient over the soft aurora), not
-   backdrop-filtered — visually near-identical, dramatically faster. */
+   backdrop-filtered — visually near-identical, dramatically faster.
+   Border is palette-tinted: Frost Blue edge with a Soft Lilac lit top. */
 .glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  border: 1px solid rgba(152, 179, 209, 0.26);
+  border-top-color: rgba(200, 162, 200, 0.38);
+  border-left-color: rgba(200, 162, 200, 0.22);
   box-shadow:
     0 24px 60px -30px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    inset 0 1px 0 rgba(229, 225, 236, 0.10);
 }
 
 /* Darker elevated glass — modals, drawers, toasts (near-opaque, no blur) */
 .glass-deep {
   background: linear-gradient(160deg, rgba(16, 16, 20, 0.94), rgba(6, 6, 8, 0.96));
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(200, 162, 200, 0.28);
+  border-top-color: rgba(229, 225, 236, 0.32);
   box-shadow:
     0 40px 90px -30px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    inset 0 1px 0 rgba(229, 225, 236, 0.12);
 }
 
 /* Liquid-glass dropdown / popover surface */
 .menu-liquid {
   background: linear-gradient(160deg, rgba(18, 18, 22, 0.96), rgba(8, 8, 10, 0.97));
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(200, 162, 200, 0.30);
+  border-top-color: rgba(229, 225, 236, 0.34);
   box-shadow:
     0 32px 80px -24px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    inset 0 1px 0 rgba(229, 225, 236, 0.14);
 }
 
 /* Soft recessed glass — inputs, wells */
 .glass-soft {
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(152, 179, 209, 0.20);
+  box-shadow: inset 0 1px 0 rgba(229, 225, 236, 0.06);
 }
 
-/* Primary command button — deep indigo-glass with specular sheen.
+/* Primary command button — soft-lilac glass with specular sheen.
    Sophisticated, not bright "AI purple". Stands out against pure black. */
 .btn-liquid {
   position: relative;
   overflow: hidden;
-  color: #eef0f3;
-  background: linear-gradient(180deg, rgba(139, 140, 247, 0.26) 0%, rgba(92, 95, 214, 0.14) 100%);
-  border: 1px solid rgba(155, 160, 245, 0.32);
+  color: #e5e1ec;
+  background: linear-gradient(180deg, rgba(200, 162, 200, 0.26) 0%, rgba(122, 88, 122, 0.16) 100%);
+  border: 1px solid rgba(200, 162, 200, 0.34);
   box-shadow:
-    0 14px 34px -16px rgba(92, 95, 214, 0.55),
+    0 14px 34px -16px rgba(200, 162, 200, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 rgba(0, 0, 0, 0.22);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .btn-liquid:hover {
   transform: translateY(-1px);
-  background: linear-gradient(180deg, rgba(155, 160, 245, 0.34) 0%, rgba(108, 111, 214, 0.20) 100%);
-  border-color: rgba(180, 185, 250, 0.42);
+  background: linear-gradient(180deg, rgba(216, 186, 216, 0.34) 0%, rgba(152, 179, 209, 0.20) 100%);
+  border-color: rgba(216, 186, 216, 0.46);
   box-shadow:
-    0 20px 44px -14px rgba(108, 111, 214, 0.6),
+    0 20px 44px -14px rgba(152, 179, 209, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(0, 0, 0, 0.22);
 }
@@ -322,15 +361,15 @@
 /* Glass secondary button — neutral */
 .btn-glass {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035));
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(152, 179, 209, 0.20);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(229, 225, 236, 0.12),
     0 10px 24px -16px rgba(0, 0, 0, 0.7);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .btn-glass:hover {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(200, 162, 200, 0.34);
   transform: translateY(-1px);
 }
 .btn-glass:active {
@@ -338,9 +377,9 @@
   transition-duration: 0.1s;
 }
 
-/* Accent text — refined indigo */
+/* Accent text — soft lilac */
 .lavender {
-  color: #9ba0f5;
+  color: #c8a2c8;
 }
 
 /* ------------------------------------------------------------------ */
@@ -363,7 +402,11 @@
 .animate-fade-in { animation: vil-fade-in 0.26s ease-out both; }
 .animate-slide-up { animation: vil-slide-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .animate-pop { animation: vil-pop 0.2s ease-out both; }
-.stagger-in { animation: vil-fade-in 0.3s ease-out both; }
+@keyframes vil-stagger-in {
+  from { opacity: 0; transform: translateY(9px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stagger-in { animation: vil-stagger-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* ------------------------------------------------------------------ */
 /* Crazy replay FX — particles, shockwaves, beams, stamp, confetti     */
@@ -397,8 +440,8 @@
   width: 52px;
   height: 52px;
   border-radius: 9999px;
-  border: 2px solid rgba(155, 160, 245, 0.75);
-  box-shadow: 0 0 22px rgba(139, 140, 247, 0.5), inset 0 0 14px rgba(139, 140, 247, 0.3);
+  border: 2px solid rgba(200, 162, 200, 0.75);
+  box-shadow: 0 0 22px rgba(200, 162, 200, 0.5), inset 0 0 14px rgba(200, 162, 200, 0.3);
   pointer-events: none;
   animation: vil-shockwave 0.7s ease-out forwards;
 }
@@ -410,15 +453,15 @@
 .vil-beam {
   background-image: linear-gradient(
     90deg,
-    #6c6fd6 0%,
-    #9ba0f5 28%,
+    #7d9cc4 0%,
+    #c8a2c8 28%,
     #ffffff 50%,
-    #9ba0f5 72%,
-    #6c6fd6 100%
+    #c8a2c8 72%,
+    #7d9cc4 100%
   );
   background-size: 200% 100%;
   animation: vil-beam-flow 0.85s linear infinite;
-  box-shadow: 0 0 12px rgba(139, 140, 247, 0.75);
+  box-shadow: 0 0 12px rgba(200, 162, 200, 0.75);
 }
 
 @keyframes vil-orbit {
@@ -429,7 +472,7 @@
   position: absolute;
   inset: -7px;
   border-radius: 9999px;
-  border: 1.5px dashed rgba(155, 160, 245, 0.65);
+  border: 1.5px dashed rgba(200, 162, 200, 0.65);
   animation: vil-orbit 2.4s linear infinite;
   pointer-events: none;
 }
@@ -453,12 +496,12 @@
   background: linear-gradient(
     180deg,
     transparent,
-    rgba(155, 160, 245, 0.85) 30%,
+    rgba(200, 162, 200, 0.85) 30%,
     #ffffff 50%,
-    rgba(155, 160, 245, 0.85) 70%,
+    rgba(200, 162, 200, 0.85) 70%,
     transparent
   );
-  box-shadow: 0 0 18px 4px rgba(139, 140, 247, 0.6);
+  box-shadow: 0 0 18px 4px rgba(200, 162, 200, 0.6);
   animation: vil-laser var(--laser-dur, 1.05s) linear infinite;
   pointer-events: none;
 }
@@ -476,9 +519,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(139, 140, 247, 0.26) 40%,
+    rgba(200, 162, 200, 0.26) 40%,
     rgba(255, 255, 255, 0.2) 50%,
-    rgba(139, 140, 247, 0.26) 60%,
+    rgba(200, 162, 200, 0.26) 60%,
     transparent
   );
   filter: blur(6px);
@@ -503,7 +546,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.82), rgba(139, 140, 247, 0.3) 45%, transparent 72%);
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.82), rgba(200, 162, 200, 0.3) 45%, transparent 72%);
   pointer-events: none;
   animation: vil-flash 0.55s ease-out forwards;
 }
@@ -542,7 +585,7 @@
   inset: -1px;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(60% 80% at 50% 50%, rgba(139, 140, 247, 0.18), transparent 70%);
+  background: radial-gradient(60% 80% at 50% 50%, rgba(200, 162, 200, 0.18), transparent 70%);
   animation: vil-glow-pulse 1.6s ease-in-out infinite;
   z-index: 0;
 }
@@ -569,10 +612,72 @@
 }
 .vil-meter { animation: vil-meter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
+/* ------------------------------------------------------------------ */
+/* Live scan demo — gentle, continuous "machine is working" motion     */
+/* All loops are compositor-friendly: transform + opacity only.        */
+/* ------------------------------------------------------------------ */
+
+/* slow light band sweeping across the demo card */
+@keyframes vil-demo-scan {
+  0%   { transform: translateX(-110%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(310%); opacity: 0; }
+}
+.vil-demo-scan {
+  animation: vil-demo-scan 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* thin highlight racing along the progress rail */
+@keyframes vil-rail-sheen {
+  0%   { transform: translateX(-130%); opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateX(330%); opacity: 0; }
+}
+.vil-rail-sheen {
+  left: 0;
+  animation: vil-rail-sheen 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* active step icon breathes */
+@keyframes vil-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.14); }
+}
+.vil-breathe { animation: vil-breathe 1.7s ease-in-out infinite; }
+
+/* completed connector keeps a soft travelling shine */
+@keyframes vil-connector-sheen {
+  0%   { transform: translateX(-130%); opacity: 0; }
+  30%  { opacity: 0.9; }
+  100% { transform: translateX(230%); opacity: 0; }
+}
+.vil-connector-sheen {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: vil-connector-sheen 2.1s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes vil-connector-glow {
+  0%, 100% { opacity: 0.75; }
+  50%      { opacity: 1; }
+}
+.vil-connector-glow { animation: vil-connector-glow 2.1s ease-in-out infinite; }
+
+/* caption swap — soft blur-rise instead of a hard cut */
+@keyframes vil-caption-in {
+  0%   { opacity: 0; transform: translateY(6px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.vil-caption { animation: vil-caption-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   .vil-particle, .vil-shockwave, .vil-beam, .vil-orbit, .vil-laser, .vil-aurora,
   .vil-stamp, .vil-flash, .vil-shake, .vil-confetti, .vil-replaying::before,
-  .vil-card-pop, .vil-twinkle, .vil-meter,
+  .vil-card-pop, .vil-twinkle, .vil-meter, .vil-demo-scan, .vil-rail-sheen,
+  .vil-breathe, .vil-connector-sheen, .vil-connector-glow, .vil-caption,
   .flash-dot {
     animation-duration: 0.01s !important;
     animation-iteration-count: 1 !important;
@@ -598,10 +703,12 @@
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.068) 0%, rgba(16, 17, 24, 0.44) 100%) !important;
   backdrop-filter: blur(24px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(152, 179, 209, 0.26) !important;
+  border-top-color: rgba(200, 162, 200, 0.38) !important;
+  border-left-color: rgba(200, 162, 200, 0.22) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 1px 0 rgba(229, 225, 236, 0.12),
+    inset 0 -1px 0 rgba(152, 179, 209, 0.05),
     0 20px 50px -24px rgba(0, 0, 0, 0.85) !important;
 }
 
@@ -609,10 +716,11 @@
   background: linear-gradient(160deg, rgba(28, 30, 42, 0.62) 0%, rgba(11, 12, 18, 0.72) 100%) !important;
   backdrop-filter: blur(32px) saturate(175%) !important;
   -webkit-backdrop-filter: blur(32px) saturate(175%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(200, 162, 200, 0.28) !important;
+  border-top-color: rgba(229, 225, 236, 0.32) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 0 24px rgba(255, 255, 255, 0.03),
+    inset 0 1px 0 rgba(229, 225, 236, 0.16),
+    inset 0 0 24px rgba(152, 179, 209, 0.04),
     0 32px 80px -20px rgba(0, 0, 0, 0.92) !important;
 }
 

@@ -37,25 +37,25 @@ export function AllowlistPopover({ a }: { a: Artifact }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button className="btn-glass inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium text-[#eef0f3]/90">
-          <ShieldCheck size={16} className="text-[#9ba0f5]" />
+        <button className="btn-glass inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium text-[#e5e1ec]/90">
+          <ShieldCheck size={16} className="text-[#c8a2c8]" />
           Allowlist this Model
         </button>
       </PopoverTrigger>
       <PopoverContent
         align="start"
         sideOffset={10}
-        className="menu-liquid w-80 animate-pop rounded-2xl border-white/[0.15] p-5 text-[#eef0f3]"
+        className="menu-liquid w-80 animate-pop rounded-2xl border-[#c8a2c8]/25 p-5 text-[#e5e1ec]"
       >
-        <p className="text-sm font-semibold text-[#eef0f3]">Allowlist this model</p>
-        <p className="mt-1 text-xs leading-5 text-[#eef0f3]/55">
+        <p className="text-sm font-semibold text-[#e5e1ec]">Allowlist this model</p>
+        <p className="mt-1 text-xs leading-5 text-[#e5e1ec]/55">
           Approves this exact SHA-256 for your whole organization. You can remove
           it from the allowlist at any time.
         </p>
 
         <div className="mt-4 flex flex-col gap-4">
           <div className="grid gap-1.5">
-            <Label htmlFor="allowlist-notes" className="text-xs font-medium text-[#eef0f3]/70">
+            <Label htmlFor="allowlist-notes" className="text-xs font-medium text-[#e5e1ec]/70">
               Reviewer notes
             </Label>
             <Textarea
@@ -63,27 +63,27 @@ export function AllowlistPopover({ a }: { a: Artifact }) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Justification — e.g. verified the Lambda is a 1/255 rescale…"
-              className="glass-soft min-h-[72px] resize-none rounded-xl border-white/[0.12] bg-white/[0.05] text-[13px] text-[#eef0f3] placeholder:text-[#eef0f3]/30 focus-visible:border-[#7c6fe6]/50 focus-visible:ring-[#7c6fe6]/20"
+              className="glass-soft min-h-[72px] resize-none rounded-xl border-white/[0.12] bg-white/[0.05] text-[13px] text-[#e5e1ec] placeholder:text-[#e5e1ec]/30 focus-visible:border-[#98b3d1]/50 focus-visible:ring-[#98b3d1]/20"
             />
           </div>
 
           <div className="grid gap-1.5">
-            <Label className="text-xs font-medium text-[#eef0f3]/70">Expiry</Label>
+            <Label className="text-xs font-medium text-[#e5e1ec]/70">Expiry</Label>
             {/* Liquid-glass dropdown menu */}
             <Select value={expiry} onValueChange={setExpiry}>
-              <SelectTrigger className="btn-glass h-9 w-full rounded-xl border-white/[0.14] text-[13px] text-[#eef0f3] [&_svg]:text-[#eef0f3]/50">
+              <SelectTrigger className="btn-glass h-9 w-full rounded-xl border-white/[0.14] text-[13px] text-[#e5e1ec] [&_svg]:text-[#e5e1ec]/50">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent
                 sideOffset={8}
                 align="start"
-                className="menu-liquid w-[var(--radix-select-trigger-width)] rounded-xl border-white/[0.15] p-1.5"
+                className="menu-liquid w-[var(--radix-select-trigger-width)] rounded-xl border-[#c8a2c8]/25 p-1.5"
               >
                 {["30 days", "90 days", "1 year"].map((opt) => (
                   <SelectItem
                     key={opt}
                     value={opt}
-                    className="rounded-lg px-2.5 py-2 text-[13px] text-[#eef0f3]/85 focus:bg-white/[0.12] focus:text-[#eef0f3] data-[state=checked]:text-[#eef0f3] [&_svg]:text-[#9ba0f5]"
+                    className="rounded-lg px-2.5 py-2 text-[13px] text-[#e5e1ec]/85 focus:bg-white/[0.12] focus:text-[#e5e1ec] data-[state=checked]:text-[#e5e1ec] [&_svg]:text-[#c8a2c8]"
                   >
                     {opt}
                   </SelectItem>
@@ -95,7 +95,7 @@ export function AllowlistPopover({ a }: { a: Artifact }) {
           <div className="flex items-center justify-end gap-2">
             <button
               onClick={() => setOpen(false)}
-              className="inline-flex h-8 items-center rounded-lg px-3 text-xs font-medium text-[#eef0f3]/55 transition-colors duration-200 hover:bg-white/[0.08] hover:text-[#eef0f3]"
+              className="inline-flex h-8 items-center rounded-lg px-3 text-xs font-medium text-[#e5e1ec]/55 transition-colors duration-200 hover:bg-white/[0.08] hover:text-[#e5e1ec]"
             >
               Cancel
             </button>

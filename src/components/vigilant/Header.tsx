@@ -21,8 +21,8 @@ export function VerdictHeader() {
     return (
       <section className="glass grid min-h-[160px] place-items-center" aria-label="Verdict">
         <div className="text-center">
-          <p className="text-[15px] font-medium text-[#b9b5c6]">No artifact selected</p>
-          <p className="mt-1.5 text-[13.5px] text-[#837f93]">Pick a file from the queue, drop one anywhere, or press <kbd className="glass-chip">⌘K</kbd></p>
+          <p className="text-[15px] font-medium text-[#bac1cc]">No artifact selected</p>
+          <p className="mt-1.5 text-[13.5px] text-[#8b96a6]">Pick a file from the queue, drop one anywhere, or press <kbd className="glass-chip">⌘K</kbd></p>
         </div>
       </section>
     );
@@ -36,11 +36,11 @@ export function VerdictHeader() {
   const verdictSegments =
     a.findings.length > 0
       ? [
-          { value: a.findings.filter((f) => f.state === "BLOCKED").length || 0.001, color: "#ff5c8a" },
-          { value: a.findings.filter((f) => f.state === "NEEDS REVIEW").length || 0.001, color: "#ffc46b" },
-          { value: a.findings.filter((f) => f.state === "INFO").length || 0.001, color: "#8d8098" },
+          { value: a.findings.filter((f) => f.state === "BLOCKED").length || 0.001, color: "#bac1cc" },
+          { value: a.findings.filter((f) => f.state === "NEEDS REVIEW").length || 0.001, color: "#c8a2c8" },
+          { value: a.findings.filter((f) => f.state === "INFO").length || 0.001, color: "#8b96a6" },
         ]
-      : [{ value: 1, color: scanning ? "#ef95bb" : st === "error" ? "#f87171" : "#4ade80" }];
+      : [{ value: 1, color: scanning ? "#c8a2c8" : st === "error" ? "#bac1cc" : "#98b3d1" }];
 
   const copySha = async () => {
     try { await navigator.clipboard.writeText(a.sha256); } catch { /* noop */ }
@@ -64,13 +64,13 @@ export function VerdictHeader() {
               scanning ? (
                 <div className="text-center">
                   <div className="text-[15px] font-bold text-white">{Math.round(overallProgress * 100)}%</div>
-                  <div className="text-[9px] uppercase tracking-wider text-[#dba0b8]">scanning</div>
+                  <div className="text-[9px] uppercase tracking-wider text-[#c8a2c8]">scanning</div>
                 </div>
               ) : st === "error" ? (
-                <ShieldAlert size={22} className="text-[#f87171]" />
+                <ShieldAlert size={22} className="text-[#bac1cc]" />
               ) : (
                 <div className="grid place-items-center">
-                  {st === "malicious" ? <ShieldAlert size={22} className="text-[#ff5c8a]" /> : st === "review" ? <Eye size={22} className="text-[#ffc46b]" /> : st === "allowlisted" ? <BadgeCheck size={22} className="text-[#7dd3fc]" /> : <ShieldCheck size={22} className="text-[#4ade80]" />}
+                  {st === "malicious" ? <ShieldAlert size={22} className="text-[#bac1cc]" /> : st === "review" ? <Eye size={22} className="text-[#c8a2c8]" /> : st === "allowlisted" ? <BadgeCheck size={22} className="text-[#98b3d1]" /> : <ShieldCheck size={22} className="text-[#98b3d1]" />}
                 </div>
               )
             }
@@ -100,11 +100,11 @@ export function VerdictHeader() {
             )}
             {!scanning && !a.errorState && (
               <span className="glass-chip">
-                Decided by <b className="text-[#f0ebf2]">{a.decidedBy}</b>
+                Decided by <b className="text-[#e5e1ec]">{a.decidedBy}</b>
               </span>
             )}
             <span className="glass-chip" title={`Active policy: ${policy}`}>
-              Policy <b className="uppercase text-[#f0ebf2]">{policy}</b>
+              Policy <b className="uppercase text-[#e5e1ec]">{policy}</b>
             </span>
           </div>
 
@@ -126,13 +126,13 @@ export function VerdictHeader() {
               </span>
             )}
             {st === "review" && !a.errorState && (
-              <span className="text-[12px] text-[#a29fb1]">Verdict: NEEDS REVIEW — review burden, not a false block.</span>
+              <span className="text-[12px] text-[#a9b2c1]">Verdict: NEEDS REVIEW — review burden, not a false block.</span>
             )}
           </div>
 
           {/* Layer 3 — root cause */}
-          <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#bcb8c8]">
-            <span className="font-semibold text-[#f0ebf2]">Why: </span>
+          <p className="mt-2.5 text-[14.5px] leading-relaxed text-[#bac1cc]">
+            <span className="font-semibold text-[#e5e1ec]">Why: </span>
             {scanning ? "Static VM is walking the container — root cause will be pinned when the verdict latch engages." : a.errorState ? a.errorState.message : a.rootCause}
           </p>
         </div>
@@ -141,35 +141,35 @@ export function VerdictHeader() {
       {/* Metadata & coverage strip */}
       {!scanning && (
         <div className="relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.07] pt-4">
-          <button className="group flex items-center gap-1.5 font-mono text-[12.5px] text-[#b9b5c6] hover:text-white" onClick={copySha} title="Copy full SHA-256">
-            <Fingerprint size={13} className="text-[#dba0b8]" />
+          <button className="group flex items-center gap-1.5 font-mono text-[12.5px] text-[#bac1cc] hover:text-white" onClick={copySha} title="Copy full SHA-256">
+            <Fingerprint size={13} className="text-[#c8a2c8]" />
             <span className="hidden md:inline">{a.sha256.slice(0, 18)}…{a.sha256.slice(-8)}</span>
             <span className="md:hidden">{a.sha256.slice(0, 10)}…</span>
             {shaCopied ? <Check size={12} className="text-emerald-300" /> : <Copy size={12} className="opacity-60 group-hover:opacity-100" />}
-            <span className={`text-[11px] font-semibold ${shaCopied ? "text-emerald-300" : "text-[#837f93]"}`}>{shaCopied ? "Copied!" : "Copy SHA-256"}</span>
+            <span className={`text-[11px] font-semibold ${shaCopied ? "text-emerald-300" : "text-[#8b96a6]"}`}>{shaCopied ? "Copied!" : "Copy SHA-256"}</span>
           </button>
 
           <span className="hidden h-3 w-px bg-white/15 sm:block" />
 
-          <span className="flex items-center gap-1.5 text-[12.5px] text-[#b3afbf]">
-            <Boxes size={13} className="text-[#dba0b8]" />
-            <b className="text-[#f0ebf2]">{a.format}</b> | Ext: <b className="text-[#f0ebf2]">{a.ext}</b> | {fmtSize(a.sizeMB)} | Ratio: <b className="text-[#f0ebf2]">{a.compressionRatio.toFixed(2)}x</b>
+          <span className="flex items-center gap-1.5 text-[12.5px] text-[#bac1cc]">
+            <Boxes size={13} className="text-[#c8a2c8]" />
+            <b className="text-[#e5e1ec]">{a.format}</b> | Ext: <b className="text-[#e5e1ec]">{a.ext}</b> | {fmtSize(a.sizeMB)} | Ratio: <b className="text-[#e5e1ec]">{a.compressionRatio.toFixed(2)}x</b>
           </span>
 
           <span className="hidden h-3 w-px bg-white/15 sm:block" />
 
-          <span className="flex items-center gap-1.5 text-[12.5px] text-[#b3afbf]">
-            <Cpu size={13} className="text-[#dba0b8]" />
-            Scanned with Ruleset <b className="text-[#f0ebf2]">{a.ruleset}</b> · Engine <b className="text-[#f0ebf2]">{a.engine}</b> on {fmtTime(a.scannedAt)}
+          <span className="flex items-center gap-1.5 text-[12.5px] text-[#bac1cc]">
+            <Cpu size={13} className="text-[#c8a2c8]" />
+            Scanned with Ruleset <b className="text-[#e5e1ec]">{a.ruleset}</b> · Engine <b className="text-[#e5e1ec]">{a.engine}</b> on {fmtTime(a.scannedAt)}
           </span>
 
           <RescanButton id={a.id} />
 
           <span className="hidden h-3 w-px bg-white/15 sm:block" />
 
-          <span className="flex items-center gap-1.5 text-[12.5px] text-[#b3afbf]">
-            <FileDigit size={13} className="text-[#dba0b8]" />
-            Latency <b className="text-[#f0ebf2]">{a.errorState ? "—" : `${(a.latencyMs / 1000).toFixed(1)}s`}</b>
+          <span className="flex items-center gap-1.5 text-[12.5px] text-[#bac1cc]">
+            <FileDigit size={13} className="text-[#c8a2c8]" />
+            Latency <b className="text-[#e5e1ec]">{a.errorState ? "—" : `${(a.latencyMs / 1000).toFixed(1)}s`}</b>
             {a.cacheHit && <span className="glass-chip !text-emerald-200">cache HIT</span>}
           </span>
 
@@ -183,7 +183,7 @@ export function VerdictHeader() {
                 <p className="text-[12.5px] font-bold text-emerald-300">✓ Checked by this scan</p>
                 <ul className="mt-1.5 space-y-1">
                   {COVERAGE_CHECKED.map((c) => (
-                    <li key={c} className="flex items-center gap-2 text-[12.5px] text-[#b9b5c6]">
+                    <li key={c} className="flex items-center gap-2 text-[12.5px] text-[#bac1cc]">
                       <ShieldCheck size={12} className="shrink-0 text-emerald-300" /> {c}
                     </li>
                   ))}
@@ -191,12 +191,12 @@ export function VerdictHeader() {
                 <p className="mt-3 text-[12.5px] font-bold text-rose-300">✗ Out of scope</p>
                 <ul className="mt-1.5 space-y-1">
                   {COVERAGE_NOT_CHECKED.map((c) => (
-                    <li key={c} className="flex items-center gap-2 text-[12.5px] text-[#b3afbf]">
+                    <li key={c} className="flex items-center gap-2 text-[12.5px] text-[#bac1cc]">
                       <EyeOff size={12} className="shrink-0 text-rose-300" /> {c}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-[#837f93]">
+                <p className="mt-3 border-t border-white/10 pt-2 text-[11px] leading-relaxed text-[#8b96a6]">
                   Scope honesty is a feature: Vigilant never claims coverage it does not have.
                 </p>
               </div>

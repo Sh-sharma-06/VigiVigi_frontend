@@ -9,7 +9,7 @@ const mulberry = (seed: number) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-const COLORS = ["#eef0f3", "#9ba0f5", "#8fbac4", "#c9a86a"];
+const COLORS = ["#e5e1ec", "#c8a2c8", "#98b3d1", "#c8a2c8"];
 
 const DOTS = (() => {
   const rnd = mulberry(20261110);

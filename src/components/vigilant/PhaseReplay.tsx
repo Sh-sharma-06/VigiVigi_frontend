@@ -74,12 +74,12 @@ const PHASE_TAG: Record<string, string> = {
 };
 
 const STAMP = {
-  malicious: { label: "BLOCKED", sub: "Malicious · never ran on your machine", cls: "text-[#d4969e] border-[#c87a86]/60 bg-[#c87a86]/12 shadow-[0_0_50px_-8px_rgba(200,122,134,0.7)]", Icon: ShieldX },
-  review: { label: "NEEDS REVIEW", sub: "A human gives the final yes", cls: "text-amber-200 border-amber-300/60 bg-amber-400/12 shadow-[0_0_50px_-8px_rgba(201,168,106,0.65)]", Icon: ShieldAlert },
-  clean: { label: "SAFE", sub: "No threats detected", cls: "text-emerald-200 border-emerald-300/60 bg-emerald-400/12 shadow-[0_0_50px_-8px_rgba(111,169,184,0.65)]", Icon: ShieldCheck },
+  malicious: { label: "BLOCKED", sub: "Malicious · never ran on your machine", cls: "text-[#bac1cc] border-[#8a6394]/60 bg-[#8a6394]/12 shadow-[0_0_50px_-8px_rgba(138,99,148,0.7)]", Icon: ShieldX },
+  review: { label: "NEEDS REVIEW", sub: "A human gives the final yes", cls: "text-amber-200 border-amber-300/60 bg-amber-400/12 shadow-[0_0_50px_-8px_rgba(200,162,200,0.65)]", Icon: ShieldAlert },
+  clean: { label: "SAFE", sub: "No threats detected", cls: "text-emerald-200 border-emerald-300/60 bg-emerald-400/12 shadow-[0_0_50px_-8px_rgba(152,179,209,0.65)]", Icon: ShieldCheck },
 } as const;
 
-const CONFETTI_COLORS = ["#7c6fe6", "#9ba0f5", "#ffffff", "#6fa9b8", "#c9a86a", "#c87a86"];
+const CONFETTI_COLORS = ["#98b3d1", "#c8a2c8", "#ffffff", "#98b3d1", "#c8a2c8", "#bac1cc"];
 
 const PHASE_MS = 1000; // per phase at 1x
 const SKIP_MS = 420; // fast-lane phase
@@ -113,7 +113,7 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
   const [auroraKey, setAuroraKey] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const doneTone =
-    a.verdict === "malicious" ? "#c87a86" : a.verdict === "review" ? "#c9a86a" : "#6fa9b8";
+    a.verdict === "malicious" ? "#bac1cc" : a.verdict === "review" ? "#c8a2c8" : "#98b3d1";
 
   const clearTimers = useCallback(() => {
     timers.current.forEach(clearTimeout);
@@ -164,7 +164,7 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
       // phase completion → burst + advance
       timers.current.push(
         setTimeout(() => {
-          burst(i, i === a.plan.stages.length - 1 ? doneTone : "#9ba0f5");
+          burst(i, i === a.plan.stages.length - 1 ? doneTone : "#c8a2c8");
           if (i < a.plan.stages.length - 1) setPhase(i + 1);
         }, t - 60 / speed)
       );
@@ -226,8 +226,8 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
       } ${shake ? "vil-shake" : ""}`}
     >
       {/* ambient glows */}
-      <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#7c6fe6]/20 blur-[70px]" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 h-52 w-52 rounded-full bg-[#5b5fd6]/15 blur-[70px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#98b3d1]/20 blur-[70px]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-16 h-52 w-52 rounded-full bg-[#7d9cc4]/15 blur-[70px]" />
 
       {/* aurora sweep on replay start */}
       {auroraKey > 0 && (
@@ -237,14 +237,14 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
       {/* header */}
       <div className="relative flex flex-wrap items-center gap-3">
         <span className="relative flex h-2.5 w-2.5">
-          <span className={`absolute inline-flex h-full w-full rounded-full bg-[#7c6fe6]/60 ${running ? "animate-ping" : ""} [animation-duration:1.6s]`} />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#7c6fe6] shadow-[0_0_10px_rgba(124,111,230,0.9)]" />
+          <span className={`absolute inline-flex h-full w-full rounded-full bg-[#98b3d1]/60 ${running ? "animate-ping" : ""} [animation-duration:1.6s]`} />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#98b3d1] shadow-[0_0_10px_rgba(152,179,209,0.9)]" />
         </span>
         <div className="min-w-0">
-          <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+          <h3 className="text-[15px] font-semibold tracking-tight text-[#e5e1ec]">
             How this file was scanned
           </h3>
-          <p className="text-xs leading-4 text-[#eef0f3]/50">
+          <p className="text-xs leading-4 text-[#e5e1ec]/50">
             {running
               ? "Replaying the scan — watch every phase light up…"
               : stamped
@@ -263,8 +263,8 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
                 disabled={running}
                 className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-all duration-200 disabled:opacity-50 ${
                   speed === s
-                    ? "bg-[#7c6fe6]/25 text-[#eef0f3] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
-                    : "text-[#eef0f3]/45 hover:text-[#eef0f3]/85"
+                    ? "bg-[#98b3d1]/25 text-[#e5e1ec] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
+                    : "text-[#e5e1ec]/45 hover:text-[#e5e1ec]/85"
                 }`}
                 aria-pressed={speed === s}
               >
@@ -276,7 +276,7 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
           {running ? (
             <button
               onClick={stop}
-              className="btn-glass inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold text-[#eef0f3]/90"
+              className="btn-glass inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-[13px] font-semibold text-[#e5e1ec]/90"
             >
               <Pause size={14} />
               Stop
@@ -321,7 +321,7 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
                       <>
                         <span className="vil-orbit" />
                         <span className="vil-orbit vil-orbit-fast" />
-                        <span className="absolute inset-0 animate-ping rounded-full bg-[#7c6fe6]/30 [animation-duration:1.1s]" />
+                        <span className="absolute inset-0 animate-ping rounded-full bg-[#98b3d1]/30 [animation-duration:1.1s]" />
                       </>
                     )}
                     {done && !running && !stamped && (
@@ -357,16 +357,16 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
                       className={`relative grid h-10 w-10 place-items-center rounded-full border transition-all duration-300 ${
                         done
                           ? skipped
-                            ? "border-white/25 bg-white/[0.08] text-[#eef0f3]/60"
+                            ? "border-white/25 bg-white/[0.08] text-[#e5e1ec]/60"
                             : i === a.plan.stages.length - 1
-                              ? "shadow-[0_0_20px_rgba(111,169,184,0.45)]"
-                              : "border-emerald-300/40 bg-emerald-400/15 text-emerald-200 shadow-[0_0_16px_rgba(111,169,184,0.4)]"
+                              ? "shadow-[0_0_20px_rgba(152,179,209,0.45)]"
+                              : "border-emerald-300/40 bg-emerald-400/15 text-emerald-200 shadow-[0_0_16px_rgba(152,179,209,0.4)]"
                           : ""
                       } ${
                         active
-                          ? "border-[#7c6fe6]/70 bg-[#7c6fe6]/20 text-white shadow-[0_0_26px_rgba(124,111,230,0.75),inset_0_1px_0_rgba(255,255,255,0.25)]"
+                          ? "border-[#98b3d1]/70 bg-[#98b3d1]/20 text-white shadow-[0_0_26px_rgba(152,179,209,0.75),inset_0_1px_0_rgba(255,255,255,0.25)]"
                           : ""
-                      } ${!done && !active ? "border-white/[0.12] bg-white/[0.05] text-[#eef0f3]/35" : ""}`}
+                      } ${!done && !active ? "border-white/[0.12] bg-white/[0.05] text-[#e5e1ec]/35" : ""}`}
                       style={
                         done && i === a.plan.stages.length - 1
                           ? { borderColor: `${doneTone}66`, background: `${doneTone}22`, color: doneTone }
@@ -386,12 +386,12 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
                   </div>
                   <span
                     className={`text-center text-[10.5px] leading-tight transition-colors duration-300 ${
-                      active ? "font-semibold text-[#eef0f3]" : done ? "font-medium text-[#eef0f3]/65" : "text-[#eef0f3]/35"
+                      active ? "font-semibold text-[#e5e1ec]" : done ? "font-medium text-[#e5e1ec]/65" : "text-[#e5e1ec]/35"
                     }`}
                   >
                     {skipped ? "Fast lane" : style.title}
                   </span>
-                  <span className="font-mono text-[9.5px] leading-none text-[#eef0f3]/30">
+                  <span className="font-mono text-[9.5px] leading-none text-[#e5e1ec]/30">
                     {fmtDuration(st.ms)}
                   </span>
                 </div>
@@ -402,8 +402,8 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
                       <div className="vil-beam h-full w-full rounded-full" />
                     ) : (
                       <div
-                        className={`h-full rounded-full bg-gradient-to-r from-[#7c6fe6] to-[#9ba0f5] transition-[width] duration-500 ease-out ${
-                          done ? "shadow-[0_0_10px_rgba(124,111,230,0.7)]" : ""
+                        className={`h-full rounded-full bg-gradient-to-r from-[#98b3d1] to-[#c8a2c8] transition-[width] duration-500 ease-out ${
+                          done ? "shadow-[0_0_10px_rgba(152,179,209,0.7)]" : ""
                         }`}
                         style={{ width: done ? "100%" : "0%" }}
                       />
@@ -421,8 +421,8 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
         {activeStyle && running ? (
           <div key={phase} className="animate-fade-in glass-soft rounded-2xl p-4">
             <div className="flex items-center gap-2">
-              <Sparkles size={13} className="vil-twinkle text-[#9ba0f5]" />
-              <p className="text-[13.5px] font-semibold text-[#eef0f3]">
+              <Sparkles size={13} className="vil-twinkle text-[#c8a2c8]" />
+              <p className="text-[13.5px] font-semibold text-[#e5e1ec]">
                 {a.plan.stages[phase].key === "sandbox" && a.plan.skipGvisor
                   ? "Fast lane — this format can't carry code, no sandbox needed."
                   : activeStyle.caption}
@@ -432,10 +432,10 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
               {a.plan.stages[phase].tickers.slice(-2).map((tk, i) => (
                 <p
                   key={i}
-                  className="animate-fade-in max-w-full truncate font-mono text-[11px] text-[#eef0f3]/55"
+                  className="animate-fade-in max-w-full truncate font-mono text-[11px] text-[#e5e1ec]/55"
                   style={{ animationDelay: `${i * 260 + 140}ms` }}
                 >
-                  <span className="text-[#9ba0f5]/70">▸ </span>
+                  <span className="text-[#c8a2c8]/70">▸ </span>
                   {tk.text}
                 </p>
               ))}
@@ -474,8 +474,8 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
                 </p>
               </div>
             </div>
-            <p className="mt-3 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#eef0f3]/40">
-              <ShieldCheck size={12} className="text-[#9ba0f5]/70" />
+            <p className="mt-3 flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#e5e1ec]/40">
+              <ShieldCheck size={12} className="text-[#c8a2c8]/70" />
               Stamped by Vigilant · engine {a.engine}
             </p>
           </div>
@@ -508,27 +508,27 @@ function IdlePhaseCard({ a, st, index }: { a: Artifact; st: StagePlan; index: nu
         <span
           className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg ${
             skipped
-              ? "bg-white/[0.07] text-[#eef0f3]/55"
+              ? "bg-white/[0.07] text-[#e5e1ec]/55"
               : isVerdict
                 ? a.verdict === "malicious"
-                  ? "bg-[#c87a86]/15 text-[#d4969e]"
+                  ? "bg-[#8a6394]/15 text-[#bac1cc]"
                   : a.verdict === "review"
                     ? "bg-amber-400/15 text-amber-200"
                     : "bg-emerald-400/15 text-emerald-200"
-                : "bg-[#7c6fe6]/15 text-[#9ba0f5]"
+                : "bg-[#98b3d1]/15 text-[#c8a2c8]"
           }`}
         >
           <Icon size={13.5} />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-[12.5px] font-semibold text-[#eef0f3]/90">
+          <p className="truncate text-[12.5px] font-semibold text-[#e5e1ec]/90">
             {skipped ? "Fast lane" : style.title}
           </p>
-          <p className="truncate text-[10px] leading-3 text-[#eef0f3]/40">
+          <p className="truncate text-[10px] leading-3 text-[#e5e1ec]/40">
             {skipped ? "sandbox skipped" : PHASE_TAG[st.key] ?? style.title}
           </p>
         </div>
-        <span className="ml-auto shrink-0 font-mono text-[9.5px] text-[#eef0f3]/35">
+        <span className="ml-auto shrink-0 font-mono text-[9.5px] text-[#e5e1ec]/35">
           {fmtDuration(st.ms)}
         </span>
       </div>
@@ -537,7 +537,7 @@ function IdlePhaseCard({ a, st, index }: { a: Artifact; st: StagePlan; index: nu
         <p
           className={`mt-2.5 truncate rounded-lg px-2 py-1.5 text-center text-[11px] font-bold tracking-wide ${
             a.verdict === "malicious"
-              ? "bg-[#c87a86]/12 text-[#d4969e]"
+              ? "bg-[#8a6394]/12 text-[#bac1cc]"
               : a.verdict === "review"
                 ? "bg-amber-400/12 text-amber-200"
                 : "bg-emerald-400/12 text-emerald-200"
@@ -551,8 +551,8 @@ function IdlePhaseCard({ a, st, index }: { a: Artifact; st: StagePlan; index: nu
             const val = m.count ? `${m.count.to.toLocaleString()}${m.count.suffix ?? ""}` : m.value;
             return (
               <div key={m.label} className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 truncate text-[10px] text-[#eef0f3]/45">{m.label}</span>
-                <span className="shrink-0 font-mono text-[10.5px] font-semibold text-[#e6e8ee]/90">
+                <span className="min-w-0 truncate text-[10px] text-[#e5e1ec]/45">{m.label}</span>
+                <span className="shrink-0 font-mono text-[10.5px] font-semibold text-[#e5e1ec]/90">
                   {val}
                 </span>
               </div>
@@ -593,16 +593,16 @@ function MetricPill({ m, active }: { m: StagePlan["metrics"][number]; active: bo
   if (target === null) {
     return (
       <span className="glass-soft rounded-lg px-2.5 py-1.5 text-[11px]">
-        <span className="text-[#eef0f3]/45">{m.label}: </span>
-        <span className="font-mono font-semibold text-[#e6e8ee]">{m.value}</span>
+        <span className="text-[#e5e1ec]/45">{m.label}: </span>
+        <span className="font-mono font-semibold text-[#e5e1ec]">{m.value}</span>
       </span>
     );
   }
   const decimals = m.count?.decimals ?? 0;
   return (
     <span className="glass-soft rounded-lg px-2.5 py-1.5 text-[11px]">
-      <span className="text-[#eef0f3]/45">{m.label}: </span>
-      <span className="font-mono font-semibold tabular-nums text-[#e6e8ee]">
+      <span className="text-[#e5e1ec]/45">{m.label}: </span>
+      <span className="font-mono font-semibold tabular-nums text-[#e5e1ec]">
         {v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
         {m.count?.suffix ?? ""}
       </span>

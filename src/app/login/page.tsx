@@ -85,8 +85,8 @@ export default function LoginPage() {
     padding: '11px 14px 11px 40px',
     borderRadius: 12,
     background: 'rgba(255, 255, 255, 0.04)',
-    border: '1px solid rgba(255, 255, 255, 0.16)',
-    color: '#ffffff',
+    border: '1px solid rgba(152, 179, 209, 0.18)',
+    color: '#e5e1ec',
     fontSize: 14,
     outline: 'none',
     transition: 'border-color 0.2s ease, background 0.2s ease',
@@ -98,12 +98,12 @@ export default function LoginPage() {
     gap: 8,
     padding: '8px 18px',
     borderRadius: 999,
-    border: '1px solid rgba(255, 255, 255, 0.35)',
+    border: '1px solid rgba(152, 179, 209, 0.28)',
     background: 'rgba(255, 255, 255, 0.03)',
     backdropFilter: 'blur(12px) saturate(1.4)',
     WebkitBackdropFilter: 'blur(12px) saturate(1.4)',
     boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.2)',
-    color: '#ffffff',
+    color: '#e5e1ec',
     fontSize: 13.5,
     fontWeight: 500,
     textDecoration: 'none',
@@ -116,9 +116,9 @@ export default function LoginPage() {
         position: 'relative',
         minHeight: '100vh',
         width: '100%',
-        background: '#05040c',
+        background: '#050507',
         fontFamily: '"Inter", "Helvetica Neue", Arial, system-ui, sans-serif',
-        color: '#ffffff',
+        color: '#e5e1ec',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -133,26 +133,26 @@ export default function LoginPage() {
           transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.15s ease;
         }
         .v-glow-glass:hover {
-          border-color: rgba(139, 92, 246, 0.55) !important;
-          background: rgba(76, 29, 149, 0.22) !important;
-          box-shadow: 0 0 22px rgba(91, 33, 182, 0.55), inset 0 1px 0 rgba(196, 181, 253, 0.25) !important;
+          border-color: rgba(200,162,200, 0.55) !important;
+          background: rgba(11,35,71, 0.22) !important;
+          box-shadow: 0 0 22px rgba(138,99,148, 0.55), inset 0 1px 0 rgba(229,225,236, 0.25) !important;
         }
         .v-glow-glass:active {
           transform: scale(0.985);
-          border-color: rgba(167, 139, 250, 0.75) !important;
-          background: rgba(76, 29, 149, 0.36) !important;
-          box-shadow: 0 0 30px rgba(109, 40, 217, 0.78), inset 0 0 12px rgba(91, 33, 182, 0.45) !important;
+          border-color: rgba(200,162,200, 0.75) !important;
+          background: rgba(11,35,71, 0.36) !important;
+          box-shadow: 0 0 30px rgba(138,99,148, 0.78), inset 0 0 12px rgba(138,99,148, 0.45) !important;
         }
         .v-glow-primary {
           transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
         }
         .v-glow-primary:hover {
-          border-color: rgba(139, 92, 246, 0.7) !important;
-          box-shadow: 0 0 26px rgba(91, 33, 182, 0.68), 0 0 10px rgba(124, 58, 237, 0.42) !important;
+          border-color: rgba(200,162,200, 0.7) !important;
+          box-shadow: 0 0 26px rgba(138,99,148, 0.68), 0 0 10px rgba(152,179,209, 0.42) !important;
         }
         .v-glow-primary:active {
           transform: scale(0.985);
-          box-shadow: 0 0 34px rgba(109, 40, 217, 0.9), 0 0 14px rgba(139, 92, 246, 0.6) !important;
+          box-shadow: 0 0 34px rgba(138,99,148, 0.9), 0 0 14px rgba(200,162,200, 0.6) !important;
         }
       `}</style>
       {/* Looping Coverpage Video Background */}
@@ -170,17 +170,32 @@ export default function LoginPage() {
           objectFit: 'cover',
           opacity: 0.42,
           zIndex: 0,
+          filter: 'grayscale(1) contrast(1.05) brightness(1.05)',
         }}
       >
         <source src="/cover/assets/hero-mesh.mp4" type="video/mp4" />
       </video>
+
+      {/* Palette grade — forces the footage into Deep Blue / Dark Plum */}
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          background:
+            'linear-gradient(118deg, #0b2347 0%, #482d4f 55%, #111115 100%)',
+          mixBlendMode: 'color',
+          opacity: 0.85,
+        }}
+      />
 
       {/* Subtle Dark Vignette (No Neon Colors) */}
       <div
         style={{
           position: 'fixed',
           inset: 0,
-          background: 'linear-gradient(180deg, rgba(5,4,12,0.52) 0%, rgba(5,4,12,0.82) 100%)',
+          background: 'linear-gradient(180deg, rgba(5,5,7,0.52) 0%, rgba(5,5,7,0.82) 100%)',
           zIndex: 1,
         }}
       />
@@ -221,11 +236,11 @@ export default function LoginPage() {
           borderRadius: 26,
           padding: '36px 32px',
           background: 'rgba(255, 255, 255, 0.04)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
+          border: '1px solid rgba(200, 162, 200, 0.30)',
           backdropFilter: 'blur(26px) saturate(1.55)',
           WebkitBackdropFilter: 'blur(26px) saturate(1.55)',
           boxShadow:
-            'inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 28px 80px rgba(0, 0, 0, 0.65)',
+            'inset 0 1px 0 rgba(229, 225, 236, 0.22), 0 28px 80px rgba(0, 0, 0, 0.65)',
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
@@ -235,7 +250,7 @@ export default function LoginPage() {
               fontWeight: 600,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: 'rgba(255, 255, 255, 0.55)',
+              color: '#c8a2c8',
               marginBottom: 8,
             }}
           >
@@ -246,7 +261,7 @@ export default function LoginPage() {
             {mode === 'register' && 'Create account'}
             {mode === 'forgot' && 'Reset password'}
           </h1>
-          <p style={{ fontSize: 13.5, color: 'rgba(255, 255, 255, 0.6)', margin: 0 }}>
+          <p style={{ fontSize: 13.5, color: 'rgba(186, 193, 204, 0.68)', margin: 0 }}>
             {mode === 'signin' && 'Access your model security workstation'}
             {mode === 'register' && 'Get started with zero-trust model scanning'}
             {mode === 'forgot' && 'Enter your email to receive a reset link'}
@@ -272,9 +287,9 @@ export default function LoginPage() {
                     padding: '10px 12px',
                     borderRadius: 12,
                     background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.16)',
-                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
-                    color: '#ffffff',
+                    border: '1px solid rgba(152, 179, 209, 0.18)',
+                    boxShadow: 'inset 0 1px 0 rgba(229, 225, 236, 0.12)',
+                    color: '#e5e1ec',
                     fontSize: 13,
                     fontWeight: 500,
                     cursor: 'pointer',
@@ -288,7 +303,7 @@ export default function LoginPage() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
               <div style={{ flex: 1, height: 1, background: 'rgba(255, 255, 255, 0.12)' }} />
-              <span style={{ fontSize: 11.5, color: 'rgba(255, 255, 255, 0.45)', letterSpacing: '0.04em' }}>
+              <span style={{ fontSize: 11.5, color: 'rgba(186, 193, 204, 0.55)', letterSpacing: '0.04em' }}>
                 or with email
               </span>
               <div style={{ flex: 1, height: 1, background: 'rgba(255, 255, 255, 0.12)' }} />
@@ -315,8 +330,8 @@ export default function LoginPage() {
         {mode === 'forgot' && resetSent ? (
           <div style={{ textAlign: 'center', padding: '12px 4px' }}>
             <CheckCircle2 size={34} color="rgba(255,255,255,0.9)" style={{ margin: '0 auto 12px' }} />
-            <p style={{ fontSize: 13.5, color: 'rgba(255, 255, 255, 0.78)', marginBottom: 20, lineHeight: 1.6 }}>
-              We sent a password reset link to <strong style={{ color: '#fff' }}>{email}</strong>.
+            <p style={{ fontSize: 13.5, color: 'rgba(229, 225, 236, 0.8)', marginBottom: 20, lineHeight: 1.6 }}>
+              We sent a password reset link to <strong style={{ color: '#e5e1ec' }}>{email}</strong>.
             </p>
             <button
               type="button"
@@ -329,9 +344,9 @@ export default function LoginPage() {
                 width: '100%',
                 padding: '12px',
                 borderRadius: 999,
-                background: 'rgba(255, 255, 255, 0.92)',
+                background: 'linear-gradient(180deg, #d9bcd9 0%, #c8a2c8 100%)',
                 border: 'none',
-                color: '#05040c',
+                color: '#111115',
                 fontSize: 14,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -344,7 +359,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
             {mode === 'register' && (
               <div style={{ position: 'relative' }}>
-                <User size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(255,255,255,0.45)' }} />
+                <User size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(186,193,204,0.55)' }} />
                 <input
                   type="text"
                   placeholder="Full name"
@@ -356,7 +371,7 @@ export default function LoginPage() {
             )}
 
             <div style={{ position: 'relative' }}>
-              <Mail size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(255,255,255,0.45)' }} />
+              <Mail size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(186,193,204,0.55)' }} />
               <input
                 type="email"
                 placeholder="Email address"
@@ -368,7 +383,7 @@ export default function LoginPage() {
 
             {mode !== 'forgot' && (
               <div style={{ position: 'relative' }}>
-                <Lock size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(255,255,255,0.45)' }} />
+                <Lock size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(186,193,204,0.55)' }} />
                 <input
                   type={showPwd ? 'text' : 'password'}
                   placeholder="Password"
@@ -385,7 +400,7 @@ export default function LoginPage() {
                     top: 11,
                     background: 'none',
                     border: 'none',
-                    color: 'rgba(255,255,255,0.5)',
+                    color: 'rgba(186,193,204,0.6)',
                     cursor: 'pointer',
                   }}
                 >
@@ -396,7 +411,7 @@ export default function LoginPage() {
 
             {mode === 'register' && (
               <div style={{ position: 'relative' }}>
-                <Lock size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(255,255,255,0.45)' }} />
+                <Lock size={15} style={{ position: 'absolute', left: 14, top: 13, color: 'rgba(186,193,204,0.55)' }} />
                 <input
                   type={showPwd ? 'text' : 'password'}
                   placeholder="Confirm password"
@@ -435,9 +450,9 @@ export default function LoginPage() {
                 width: '100%',
                 padding: '12px',
                 borderRadius: 999,
-                background: 'rgba(255, 255, 255, 0.92)',
-                border: '1px solid rgba(255, 255, 255, 0.95)',
-                color: '#05040c',
+                background: 'linear-gradient(180deg, #d9bcd9 0%, #c8a2c8 100%)',
+                border: '1px solid rgba(200, 162, 200, 0.95)',
+                color: '#111115',
                 fontSize: 14,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -455,7 +470,7 @@ export default function LoginPage() {
           </form>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: 22, fontSize: 13, color: 'rgba(255, 255, 255, 0.58)' }}>
+        <div style={{ textAlign: 'center', marginTop: 22, fontSize: 13, color: 'rgba(186, 193, 204, 0.6)' }}>
           {mode === 'signin' ? (
             <>
               New to Vigilant?{' '}
@@ -465,7 +480,7 @@ export default function LoginPage() {
                   setError(null)
                   setMode('register')
                 }}
-                style={{ background: 'none', border: 'none', color: '#ffffff', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#e5e1ec', fontWeight: 600, cursor: 'pointer' }}
               >
                 Register
               </button>
@@ -480,7 +495,7 @@ export default function LoginPage() {
                   setResetSent(false)
                   setMode('signin')
                 }}
-                style={{ background: 'none', border: 'none', color: '#ffffff', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#e5e1ec', fontWeight: 600, cursor: 'pointer' }}
               >
                 Sign in
               </button>

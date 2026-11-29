@@ -109,15 +109,15 @@ export function Evidence({ a }: { a: Artifact }) {
 /* ------------------------------------------------------------------ */
 
 const SIGNAL_STYLE: Record<Finding["state"], { color: string; bg: string; border: string }> = {
-  BLOCKED: { color: "#ff5c8a", bg: "rgba(255,60,120,0.12)", border: "rgba(255,92,138,0.45)" },
-  "NEEDS REVIEW": { color: "#ffc46b", bg: "rgba(255,180,84,0.10)", border: "rgba(255,196,107,0.42)" },
-  INFO: { color: "#94919f", bg: "rgba(255,255,255,0.05)", border: "rgba(255,255,255,0.16)" },
+  BLOCKED: { color: "#bac1cc", bg: "rgba(138,99,148,0.12)", border: "rgba(186,193,204,0.45)" },
+  "NEEDS REVIEW": { color: "#c8a2c8", bg: "rgba(200,162,200,0.10)", border: "rgba(200,162,200,0.42)" },
+  INFO: { color: "#93a0b0", bg: "rgba(255,255,255,0.05)", border: "rgba(255,255,255,0.16)" },
 };
 
 function FindingsTab({ a }: { a: Artifact }) {
   const focusOpcode = useVigilant((s) => s.focusOpcode);
   if (a.findings.length === 0) {
-    return <p className="mt-10 text-center text-[13.5px] text-[#837f93]">No findings recorded for this artifact.</p>;
+    return <p className="mt-10 text-center text-[13.5px] text-[#8b96a6]">No findings recorded for this artifact.</p>;
   }
   return (
     <div className="space-y-4">
@@ -125,7 +125,7 @@ function FindingsTab({ a }: { a: Artifact }) {
       <div className="inset-panel overflow-x-auto">
         <table className="w-full min-w-[640px] text-left">
           <thead>
-            <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-[#837f93]">
+            <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-[#8b96a6]">
               <th className="px-3 py-2.5 font-semibold">Signal State</th>
               <th className="px-3 py-2.5 font-semibold">Exact Location / Byte Offset</th>
               <th className="px-3 py-2.5 font-semibold">Technical Evidence</th>
@@ -142,11 +142,11 @@ function FindingsTab({ a }: { a: Artifact }) {
                       {f.state}
                     </span>
                   </td>
-                  <td className="px-3 py-2.5 font-mono text-[12px] text-[#ece8f0]">
+                  <td className="px-3 py-2.5 font-mono text-[12px] text-[#e5e1ec]">
                     {f.location}
-                    {f.offset && f.offset !== "—" && <span className="ml-1 text-[#837f93]">@ {f.offset}</span>}
+                    {f.offset && f.offset !== "—" && <span className="ml-1 text-[#8b96a6]">@ {f.offset}</span>}
                   </td>
-                  <td className="px-3 py-2.5 text-[12.5px] leading-relaxed text-[#b3afbf]">{f.evidence}</td>
+                  <td className="px-3 py-2.5 text-[12.5px] leading-relaxed text-[#bac1cc]">{f.evidence}</td>
                   <td className="px-3 py-2.5">
                     {f.opcodeIndex !== undefined && (
                       <button className="btn-ghost !px-2 !py-0.5 !text-[11.5px]" onClick={() => focusOpcode(f.opcodeIndex!)} title="Open exact byte offset in disassembly">
@@ -163,9 +163,9 @@ function FindingsTab({ a }: { a: Artifact }) {
 
       {/* 5-second evidence card */}
       <div>
-        <p className="mb-1.5 flex items-center gap-2 text-[12.5px] font-bold text-[#f0ebf2]">
-          <Braces size={13} className="text-[#ef95bb]" /> 5-Second Lambda / Bytecode Evidence Card
-          <span className="font-normal text-[#837f93]">— clear a NEEDS REVIEW without reading raw hex</span>
+        <p className="mb-1.5 flex items-center gap-2 text-[12.5px] font-bold text-[#e5e1ec]">
+          <Braces size={13} className="text-[#c8a2c8]" /> 5-Second Lambda / Bytecode Evidence Card
+          <span className="font-normal text-[#8b96a6]">— clear a NEEDS REVIEW without reading raw hex</span>
         </p>
         <div className="grid gap-2 lg:grid-cols-3">
           <EvidenceBox
@@ -217,8 +217,8 @@ function EvidenceBox({
 }) {
   return (
     <div className="inset-panel p-3.5">
-      <p className="text-[12px] font-bold text-[#f0ebf2]">{title}</p>
-      <p className="font-mono text-[10.5px] text-[#837f93]">{sub}</p>
+      <p className="text-[12px] font-bold text-[#e5e1ec]">{title}</p>
+      <p className="font-mono text-[10.5px] text-[#8b96a6]">{sub}</p>
       <ul className="mt-2 space-y-1">
         {items.map((it) => (
           <li
@@ -232,7 +232,7 @@ function EvidenceBox({
           </li>
         ))}
       </ul>
-      <p className="mt-2 border-t border-white/[0.06] pt-1.5 text-[10px] text-[#837f93]">
+      <p className="mt-2 border-t border-white/[0.06] pt-1.5 text-[10px] text-[#8b96a6]">
         <span className="text-emerald-300">■</span> {legend.good} · <span className="text-rose-300">■</span> {legend.bad}
       </p>
     </div>
@@ -256,13 +256,13 @@ function OpcodesTab({ a }: { a: Artifact }) {
   }, [focus]);
 
   if (a.opcodes.length === 0) {
-    return <p className="mt-10 text-center text-[13.5px] text-[#837f93]">No disassembly — format is declarative or scan did not reach the static VM.</p>;
+    return <p className="mt-10 text-center text-[13.5px] text-[#8b96a6]">No disassembly — format is declarative or scan did not reach the static VM.</p>;
   }
 
   return (
     <div className="code-pane vil-scroll max-h-full overflow-auto">
-      <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-white/10 bg-[#0e0c13]/95 px-3 py-1.5">
-        <span className="text-[11.5px] font-bold text-[#dba0b8]">{a.name} · symbolic VM disassembly</span>
+      <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-white/10 bg-[#0d0d11]/95 px-3 py-1.5">
+        <span className="text-[11.5px] font-bold text-[#c8a2c8]">{a.name} · symbolic VM disassembly</span>
         <span className="glass-chip ml-auto">{a.opcodes.length} rows · pickletools + marshal hybrid view</span>
       </div>
       <div className="p-1.5">
@@ -272,10 +272,10 @@ function OpcodesTab({ a }: { a: Artifact }) {
             ref={(el) => { rowRefs.current[i] = el; }}
             className={`flex items-baseline gap-3 rounded px-2 py-[3px] font-mono text-[12px] ${flashIdx === i ? "flash-row" : ""} ${o.flagged ? "bg-rose-400/[0.07]" : ""}`}
           >
-            <span className="w-6 shrink-0 text-right text-[#5f5c6e]">{String(i + 1).padStart(2, "0")}</span>
-            <span className="w-14 shrink-0 text-[#837f93]">{o.offset}</span>
-            <span className={`w-32 shrink-0 font-semibold ${o.flagged ? "text-[#ff8aa8]" : "text-[#ece8f0]"}`}>{o.op}</span>
-            <span className={`min-w-0 flex-1 break-all ${o.flagged ? "text-rose-200" : "text-[#94919f]"}`}>{o.arg ?? "—"}</span>
+            <span className="w-6 shrink-0 text-right text-[#6f7a8b]">{String(i + 1).padStart(2, "0")}</span>
+            <span className="w-14 shrink-0 text-[#8b96a6]">{o.offset}</span>
+            <span className={`w-32 shrink-0 font-semibold ${o.flagged ? "text-[#bac1cc]" : "text-[#e5e1ec]"}`}>{o.op}</span>
+            <span className={`min-w-0 flex-1 break-all ${o.flagged ? "text-rose-200" : "text-[#93a0b0]"}`}>{o.arg ?? "—"}</span>
             {o.flagged && <span className="shrink-0 rounded bg-rose-400/15 px-1 text-[10px] font-bold text-rose-300">FLAG</span>}
           </div>
         ))}
@@ -290,7 +290,7 @@ function OpcodesTab({ a }: { a: Artifact }) {
 
 function ArchiveTab({ a }: { a: Artifact }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  if (a.archive.length === 0) return <p className="mt-10 text-center text-[13.5px] text-[#837f93]">No manifest (scan halted before demux).</p>;
+  if (a.archive.length === 0) return <p className="mt-10 text-center text-[13.5px] text-[#8b96a6]">No manifest (scan halted before demux).</p>;
 
   const verdictStyle = (v: string) =>
     v === "BLOCKED" ? "text-rose-300 bg-rose-400/10 border-rose-300/30"
@@ -303,20 +303,20 @@ function ArchiveTab({ a }: { a: Artifact }) {
   const Row = ({ m, depth }: { m: (typeof a.archive)[number]; depth: number }) => (
     <>
       <tr className="border-b border-white/[0.04] hover:bg-white/[0.03]">
-        <td className="px-3 py-2 font-mono text-[12px] text-[#ece8f0]" style={{ paddingLeft: 12 + depth * 18 }}>
+        <td className="px-3 py-2 font-mono text-[12px] text-[#e5e1ec]" style={{ paddingLeft: 12 + depth * 18 }}>
           {m.path.endsWith("/") || m.path.includes("[") ? (
             <button className="flex items-center gap-1 text-left" onClick={() => setOpen((o) => ({ ...o, [m.path]: !o[m.path] }))}>
-              {open[m.path] ? <ChevronDown size={11} className="text-[#dba0b8]" /> : <ChevronRight size={11} className="text-[#dba0b8]" />}
+              {open[m.path] ? <ChevronDown size={11} className="text-[#c8a2c8]" /> : <ChevronRight size={11} className="text-[#c8a2c8]" />}
               {m.path}
             </button>
           ) : (
             <span className="pl-4">{m.path}</span>
           )}
         </td>
-        <td className="px-3 py-2 text-[11.5px] text-[#94919f]">{m.subformat ?? "—"}</td>
-        <td className="px-3 py-2 text-right font-mono text-[11.5px] text-[#b3afbf]">{fmtBytes(m.size)}</td>
-        <td className="px-3 py-2 text-right font-mono text-[11.5px] text-[#b3afbf]">{fmtBytes(m.csize)}</td>
-        <td className="px-3 py-2 text-right font-mono text-[11.5px] text-[#b3afbf]">{m.size > 0 ? `${(m.size / Math.max(1, m.csize)).toFixed(2)}x` : "—"}</td>
+        <td className="px-3 py-2 text-[11.5px] text-[#93a0b0]">{m.subformat ?? "—"}</td>
+        <td className="px-3 py-2 text-right font-mono text-[11.5px] text-[#bac1cc]">{fmtBytes(m.size)}</td>
+        <td className="px-3 py-2 text-right font-mono text-[11.5px] text-[#bac1cc]">{fmtBytes(m.csize)}</td>
+        <td className="px-3 py-2 text-right font-mono text-[11.5px] text-[#bac1cc]">{m.size > 0 ? `${(m.size / Math.max(1, m.csize)).toFixed(2)}x` : "—"}</td>
         <td className="px-3 py-2 text-right">
           <span className={`inline-block rounded border px-1.5 py-px text-[10px] font-bold ${verdictStyle(m.verdict)}`}>{m.verdict}</span>
         </td>
@@ -328,7 +328,7 @@ function ArchiveTab({ a }: { a: Artifact }) {
     <div className="inset-panel overflow-x-auto">
       <table className="w-full min-w-[680px] text-left">
         <thead>
-          <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-[#837f93]">
+          <tr className="border-b border-white/10 text-[11px] uppercase tracking-wider text-[#8b96a6]">
             <th className="px-3 py-2.5 font-semibold">Member Path</th>
             <th className="px-3 py-2.5 font-semibold">Detected Sub-Format</th>
             <th className="px-3 py-2.5 text-right font-semibold">Uncompressed</th>
@@ -356,18 +356,18 @@ function SandboxTab({ a }: { a: Artifact }) {
     <div className="grid gap-3 lg:grid-cols-[1fr_340px]">
       <div className="space-y-4">
         <div className="inset-panel p-3.5">
-          <p className="mb-2 text-[12.5px] font-bold text-[#f0ebf2]">Intercepted audit hooks</p>
+          <p className="mb-2 text-[12.5px] font-bold text-[#e5e1ec]">Intercepted audit hooks</p>
           {a.hooks.length === 0 ? (
-            <p className="text-[12.5px] text-[#837f93]">Sandbox skipped — static proof sufficient. No syscalls executed.</p>
+            <p className="text-[12.5px] text-[#8b96a6]">Sandbox skipped — static proof sufficient. No syscalls executed.</p>
           ) : (
             <div className="space-y-1.5">
               {a.hooks.map((h) => (
                 <div key={h.name} className="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-black/25 px-2.5 py-1.5">
-                  <span className="w-16 shrink-0 font-mono text-[12px] font-bold text-[#ece8f0]">{h.name}</span>
+                  <span className="w-16 shrink-0 font-mono text-[12px] font-bold text-[#e5e1ec]">{h.name}</span>
                   <span className={`w-8 shrink-0 text-right font-mono text-[12.5px] font-bold ${h.count > 0 ? (h.name === "connect" || h.name === "execve" ? "text-rose-300" : "text-amber-300") : "text-emerald-300"}`}>
                     {h.count}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[11.5px] text-[#94919f]">{h.detail}</span>
+                  <span className="min-w-0 flex-1 truncate text-[11.5px] text-[#93a0b0]">{h.detail}</span>
                 </div>
               ))}
             </div>
@@ -375,20 +375,20 @@ function SandboxTab({ a }: { a: Artifact }) {
         </div>
 
         <div className="inset-panel p-3.5">
-          <p className="mb-2 text-[12.5px] font-bold text-[#f0ebf2]">Process tree timeline</p>
+          <p className="mb-2 text-[12.5px] font-bold text-[#e5e1ec]">Process tree timeline</p>
           {a.processTimeline.length === 0 ? (
-            <p className="text-[12.5px] text-[#837f93]">—</p>
+            <p className="text-[12.5px] text-[#8b96a6]">—</p>
           ) : (
             <div className="space-y-0">
               {a.processTimeline.map((p, i) => (
                 <div key={i} className="relative flex gap-3 pb-2.5 pl-1">
                   <span className="absolute left-[3.5px] top-2 h-full w-px bg-white/10" style={{ display: i === a.processTimeline.length - 1 ? "none" : undefined }} />
-                  <span className="relative mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: p.detail.startsWith("DENIED") || p.detail.startsWith("BLOCKED") ? "#ff5c8a" : "#ef95bb", boxShadow: "0 0 8px rgba(220,154,238,0.7)" }} />
+                  <span className="relative mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: p.detail.startsWith("DENIED") || p.detail.startsWith("BLOCKED") ? "#bac1cc" : "#c8a2c8", boxShadow: "0 0 8px rgba(200,162,200,0.7)" }} />
                   <div className="min-w-0">
-                    <p className="font-mono text-[11.5px] text-[#ece8f0]">
-                      <span className="text-[#837f93]">{p.t}</span> {p.event}
+                    <p className="font-mono text-[11.5px] text-[#e5e1ec]">
+                      <span className="text-[#8b96a6]">{p.t}</span> {p.event}
                     </p>
-                    <p className={`text-[11.5px] ${p.detail.startsWith("DENIED") || p.detail.startsWith("BLOCKED") ? "text-rose-300" : "text-[#94919f]"}`}>{p.detail}</p>
+                    <p className={`text-[11.5px] ${p.detail.startsWith("DENIED") || p.detail.startsWith("BLOCKED") ? "text-rose-300" : "text-[#93a0b0]"}`}>{p.detail}</p>
                   </div>
                 </div>
               ))}
@@ -398,14 +398,14 @@ function SandboxTab({ a }: { a: Artifact }) {
       </div>
 
       <div className="inset-panel p-3.5">
-        <p className="mb-2 flex items-center justify-between text-[12.5px] font-bold text-[#f0ebf2]">
+        <p className="mb-2 flex items-center justify-between text-[12.5px] font-bold text-[#e5e1ec]">
           <span>13 planted canary files</span>
           <span className="glass-chip">{a.canaries.filter((c) => c.status === "accessed").length} touched</span>
         </p>
         <div className="vil-scroll max-h-72 space-y-1 overflow-y-auto pr-1">
           {a.canaries.map((c) => (
-            <div key={c.path} className={`flex items-center gap-2 rounded-md border px-2 py-1 font-mono text-[11px] ${c.status === "accessed" ? "border-rose-300/30 bg-rose-400/[0.08] text-rose-200" : "border-white/[0.06] bg-white/[0.02] text-[#94919f]"}`}>
-              {c.status === "accessed" ? <ShieldX size={10} className="shrink-0" /> : <Info size={10} className="shrink-0 text-[#5f5c6e]" />}
+            <div key={c.path} className={`flex items-center gap-2 rounded-md border px-2 py-1 font-mono text-[11px] ${c.status === "accessed" ? "border-rose-300/30 bg-rose-400/[0.08] text-rose-200" : "border-white/[0.06] bg-white/[0.02] text-[#93a0b0]"}`}>
+              {c.status === "accessed" ? <ShieldX size={10} className="shrink-0" /> : <Info size={10} className="shrink-0 text-[#6f7a8b]" />}
               <span className="truncate">{c.path}</span>
               <span className="ml-auto shrink-0 text-[10px] font-bold uppercase">{c.status}</span>
             </div>
@@ -429,7 +429,7 @@ function RawTab({ a }: { a: Artifact }) {
         <CopyButton text={json} label="Copy JSON" />
         <DownloadButton label="Download .jsonl" onClick={() => download(`${a.name}.telemetry.jsonl`, json.split("\n").join("\n") + "\n", "application/jsonl")} />
         <DownloadButton label="Export GitHub SARIF" onClick={() => download(`vigilant-${a.name}.sarif`, sarif)} />
-        <span className="ml-auto text-[11.5px] text-[#837f93]">SARIF 2.1.0 · ready for github/codeql-action/upload-sarif</span>
+        <span className="ml-auto text-[11.5px] text-[#8b96a6]">SARIF 2.1.0 · ready for github/codeql-action/upload-sarif</span>
       </div>
       <pre className="code-pane vil-scroll max-h-[420px] overflow-auto p-3">{json}</pre>
     </div>

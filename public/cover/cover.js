@@ -9,6 +9,8 @@
 
   const coverEl = document.getElementById("cover");
   const canvas = document.getElementById("scene");
+  const enterEl = document.getElementById("enter");
+  const coverVideo = document.getElementById("coverVideo");
   const hintEl = document.getElementById("hint");
   const wordmarkEl = document.getElementById("heroWordmark");
   const root = document.documentElement;
@@ -71,7 +73,7 @@
     float t = uTime;
     vec2 cp = vec2(uv.x * 1600.0, (1.0 - uv.y) * 1000.0);
 
-    vec3 col = vec3(0.012, 0.009, 0.030);
+    vec3 col = vec3(0.012, 0.012, 0.018);
 
     for (int i = 0; i < 13; i++) {
       float fi = float(i);
@@ -88,8 +90,8 @@
 
       if (dist < 0.0) {
         float k = clamp(1.0 - abs(fi - 7.0) / 7.5, 0.0, 1.0);
-        vec3 cDark = vec3(0.040, 0.016, 0.075);
-        vec3 cBase = mix(vec3(0.075, 0.030, 0.140), vec3(0.231, 0.059, 0.431), k);
+        vec3 cDark = vec3(0.028, 0.055, 0.110);
+        vec3 cBase = mix(vec3(0.043, 0.137, 0.278), vec3(0.282, 0.176, 0.310), k);
         float vt = clamp(q.y / 1000.0, 0.0, 1.0);
         vec3 cc = mix(cDark, cBase, smoothstep(0.0, 0.12, vt));
 
@@ -101,7 +103,7 @@
 
     /* pooled violet light behind the wordmark */
     float hd = length((uv - vec2(0.46, 0.50)) * vec2(uAspect * 0.86, 1.0));
-    col += vec3(0.055, 0.038, 0.115) * exp(-hd * hd * 4.2);
+    col += vec3(0.070, 0.055, 0.085) * exp(-hd * hd * 4.2);
 
     /* dark edges, deep bottom */
     float vd = length((uv - vec2(0.55, 0.52)) * vec2(1.28, 1.0));
@@ -143,13 +145,13 @@
     vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
     float ndh = max(dot(n, H), 0.0);
     float spec = pow(ndh, 420.0) * 1.15 + pow(ndh, 40.0) * 0.09;
-    scene += vec3(0.62, 0.78, 1.0) * spec;
+    scene += vec3(0.70, 0.80, 0.92) * spec;
 
     float fres = pow(1.0 - max(n.z, 0.0), 6.0);
-    scene += vec3(0.42, 0.55, 1.0) * fres * 0.10;
+    scene += vec3(0.60, 0.70, 0.85) * fres * 0.10;
 
     float caust = pow(max(0.0, 1.0 - length(n.xy) * 4.0), 5.0);
-    scene += vec3(0.45, 0.65, 1.0) * caust * 0.05;
+    scene += vec3(0.60, 0.72, 0.85) * caust * 0.05;
 
     float vig = 1.0 - smoothstep(0.28, 1.30, length((uv - 0.5) * vec2(uAspect, 1.0)));
     scene *= mix(0.82, 1.02, vig);
@@ -177,15 +179,15 @@
     float lip = exp(-max(-d, 0.0) / 2.6);
     float meniscus = exp(-abs(d) / 1.9);
 
-    vec3 glassTint = mix(vec3(0.80, 0.855, 1.0), vec3(1.0), smoothstep(0.15, 0.92, uv.y));
+    vec3 glassTint = mix(vec3(0.88, 0.88, 0.93), vec3(1.0), smoothstep(0.15, 0.92, uv.y));
     vec3 textCol = glassTint;
-    textCol += mix(vec3(0.85, 0.92, 1.0) * 0.55, vec3(1.0) * 0.30, portal) * rim;
+    textCol += mix(vec3(0.90, 0.92, 0.96) * 0.55, vec3(1.0) * 0.30, portal) * rim;
     textCol += vec3(1.0) * meniscus * 0.10 * portal;
-    textCol += vec3(0.92, 0.96, 1.0) * lip * 0.07 * portal;
+    textCol += vec3(0.94, 0.95, 0.97) * lip * 0.07 * portal;
 
     float glow = exp(-max(d, 0.0) / 16.0) * (1.0 - fill);
-    scene += vec3(0.42, 0.52, 1.0) * glow * 0.14 * uGlow;
-    scene += vec3(0.55, 0.66, 1.0) * rim * 0.24 * uCoverAlpha * (1.0 - fill * 0.55);
+    scene += vec3(0.60, 0.68, 0.85) * glow * 0.14 * uGlow;
+    scene += vec3(0.65, 0.72, 0.86) * rim * 0.24 * uCoverAlpha * (1.0 - fill * 0.55);
 
     float ta = fill * uTextAlpha;
     float ca = uCoverAlpha;
@@ -195,10 +197,10 @@
     pageCol.r = gradientBg(clamp(uv + refr * 2.95, 0.0, 1.0)).r;
     pageCol.g = gradientBg(clamp(uv + refr * 2.35, 0.0, 1.0)).g;
     pageCol.b = gradientBg(clamp(uv + refr * 1.80, 0.0, 1.0)).b;
-    pageCol += vec3(0.62, 0.72, 1.0) * spec * 1.25;
-    pageCol += vec3(0.55, 0.75, 1.0) * caust * 0.35;
+    pageCol += vec3(0.70, 0.78, 0.90) * spec * 1.25;
+    pageCol += vec3(0.65, 0.76, 0.90) * caust * 0.35;
     vec2 pdl = p - uTextCenter;
-    pageCol += vec3(0.40, 0.32, 0.92) * exp(-dot(pdl, pdl) / (uTextSize.x * uTextSize.x * 0.55)) * (0.10 + 0.45 * portal);
+    pageCol += vec3(0.78, 0.64, 0.78) * exp(-dot(pdl, pdl) / (uTextSize.x * uTextSize.x * 0.55)) * (0.10 + 0.45 * portal);
     /* light passing through the thickness of the glass */
     pageCol *= 1.0 + (0.22 * (s.y - 0.45) + 0.05) * portal;
     pageCol *= mix(1.0, 1.06, portal);
@@ -207,7 +209,7 @@
 
     vec3 straight = mix(scene, pageCol, fill);
     straight = mix(straight, textCol, ta);
-    straight += vec3(0.72, 0.84, 1.0) * meniscus * 0.28 * portal * (1.0 - fill) * uCoverAlpha;
+    straight += vec3(0.78, 0.85, 0.94) * meniscus * 0.28 * portal * (1.0 - fill) * uCoverAlpha;
     float alpha = mix(ca, innerA, fill);
 
     fragColor = vec4(straight * alpha, alpha);
@@ -377,14 +379,47 @@
     finished = true;
     cancelAnimationFrame(raf);
     raf = 0;
+    if (coverVideo) coverVideo.pause();
     coverEl.classList.add("is-gone");
     document.body.classList.remove("locked");
+    window.scrollTo(0, 0);
     root.style.setProperty("--p", "1");
     root.style.setProperty("--aura", "0.22");
     clearTimeout(hideTimer);
     hideTimer = window.setTimeout(() => {
       if (revealed) coverEl.classList.add("is-hidden");
     }, 900);
+  }
+
+  /* ── Nav glass backdrop on inner page scroll ── */
+  (function () {
+    const navGlass = document.querySelector(".nav-glass");
+    if (!navGlass) return;
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const show = y > 60 && revealed; // Show after scrolling down on inner page
+        navGlass.classList.toggle("visible", show);
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+
+  /* Video intro cover: no WebGL, just the footage + Explore button. */
+  if (!canvas) {
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    if (enterEl) enterEl.addEventListener("click", revealPage);
+    if (coverVideo) {
+      if (reduced) coverVideo.pause();
+      else coverVideo.play().catch(function () {});
+    }
+    return;
   }
 
   if (reduced) {
@@ -945,24 +980,5 @@
       raf = requestAnimationFrame(tick);
     }
   });
-
-  /* ── Nav glass backdrop on inner page scroll ── */
-  (function () {
-    const navGlass = document.querySelector(".nav-glass");
-    if (!navGlass) return;
-    let ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const show = y > 60 && revealed; // Show after scrolling down on inner page
-        navGlass.classList.toggle("visible", show);
-        ticking = false;
-      });
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  })();
 
 })();

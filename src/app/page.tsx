@@ -25,7 +25,7 @@ export default function CoverPage() {
         inset: 0,
         width: '100vw',
         height: '100vh',
-        background: '#05040c',
+        background: '#050507',
         overflow: 'hidden',
       }}
     >
@@ -64,7 +64,7 @@ export default function CoverPage() {
             alignItems: 'center',
             justifyContent: 'center',
             gap: 20,
-            background: 'rgba(5, 4, 12, 0.72)',
+            background: 'rgba(5,5,7, 0.72)',
             backdropFilter: 'blur(28px) saturate(1.5)',
             WebkitBackdropFilter: 'blur(28px) saturate(1.5)',
             opacity: loaded ? 0 : 1,
