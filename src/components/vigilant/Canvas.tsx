@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import {
   BadgeCheck,
   Check,
@@ -76,7 +76,8 @@ export function Canvas() {
   const scanning = eff === "scanning" || eff === "queued";
 
   return (
-    <div className="flex min-h-[64vh] w-full min-w-0 flex-col">
+    <div key={(a as { id?: string; filename?: string; name?: string }).id ?? (a as { filename?: string; name?: string }).filename ?? (a as { name?: string }).name} className="flex min-h-[64vh] w-full min-w-0 flex-col v-reveal-stagger">
+      <CrystalGlassFilter />
       {scanning ? (
         <div key={a.id} className="animate-fade-in flex flex-col gap-5 py-2">
           <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-3.5">
@@ -567,7 +568,7 @@ function StatStrip({ a, eff }: { a: Artifact; eff: EffectiveStatus }) {
   return (
     <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4" aria-label="Scan statistics">
       {tiles.map((t) => (
-        <div key={t.label} className="glass-soft rounded-2xl px-4 py-3.5 transition-colors duration-200 hover:bg-white/[0.08]">
+        <div key={t.label} className="crystal-metric-slab rounded-2xl px-4 py-3.5">
           <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#eef0f3]/45">
             {t.label === "Confidence" && <Gauge size={11} className="text-[#9ba0f5]/70" />}
             {t.label}
@@ -592,7 +593,7 @@ function FindingsPanel({ a, onDrawer }: { a: Artifact; onDrawer: () => void }) {
   return (
     <section className="glass rounded-3xl p-5 lg:p-6" aria-label="Signals found in this file">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+        <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[26px] leading-tight">
           Signals in this file
         </h3>
         <span className="glass-soft rounded-full px-2 py-0.5 text-[11px] font-medium text-[#eef0f3]/60">
@@ -660,7 +661,7 @@ function SandboxPanel({ a }: { a: Artifact }) {
   if (a.plan.skipGvisor) {
     return (
       <section className="glass rounded-3xl p-5 lg:p-6" aria-label="Sandbox snapshot">
-        <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+        <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[26px] leading-tight">
           Sandbox snapshot
         </h3>
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-300/25 bg-emerald-400/[0.07] px-4 py-3.5">
@@ -694,7 +695,7 @@ function SandboxPanel({ a }: { a: Artifact }) {
   return (
     <section className="glass rounded-3xl p-5 lg:p-6" aria-label="Sandbox snapshot">
       <div className="flex items-center gap-2">
-        <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+        <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[26px] leading-tight">
           Sandbox snapshot
         </h3>
         <span
@@ -829,7 +830,7 @@ function QuickActions({ a }: { a: Artifact }) {
 
   return (
     <section className="mt-4" aria-label="Quick actions">
-      <h3 className="px-1 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#eef0f3]/45">
+      <h3 className="px-1 font-semibold uppercase tracking-[0.14em] text-[#eef0f3]/45 title-silver-gradient text-[21px] leading-tight">
         Do more with this verdict
       </h3>
       <div className="mt-2.5 grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -906,7 +907,7 @@ function RemediationCard({ a }: { a: Artifact }) {
     <section className="glass mt-4 rounded-3xl p-5 lg:p-6" aria-label="How to fix">
       <div className="flex items-center gap-2">
         <Wrench size={14} className="text-[#9ba0f5]" />
-        <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+        <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[26px] leading-tight">
           {r.title}
         </h3>
         {r.vulnerable && (
@@ -1003,7 +1004,7 @@ function ScanState({
             <span className="absolute inset-0 m-auto h-2.5 w-2.5 animate-pulse rounded-full bg-[#7c6fe6] shadow-[0_0_12px_rgba(124,111,230,0.8)]" />
           </div>
 
-          <h2 className="mt-7 text-lg font-semibold tracking-tight title-silver-gradient">
+          <h2 className="mt-7 font-semibold tracking-tight title-silver-gradient text-[31px] leading-tight">
             Scanning {a.name}
           </h2>
           <p className="mt-1.5 text-sm text-[#eef0f3]/55">
@@ -1063,7 +1064,7 @@ function EmptyState({ onUpload }: { onUpload: () => void }) {
                 <ScanSearch size={34} strokeWidth={1.6} className="text-[#9ba0f5]" />
               </div>
             </div>
-            <h2 className="mt-6 text-xl font-semibold tracking-tight text-[#eef0f3]">
+            <h2 className="mt-6 font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[34px] leading-tight">
               Drag and drop an AI model to begin
             </h2>
             <p className="mt-2 text-sm leading-6 text-[#eef0f3]/55">
@@ -1087,7 +1088,7 @@ function EmptyState({ onUpload }: { onUpload: () => void }) {
         <div className="glass rounded-3xl p-5">
           <div className="flex items-center gap-2">
             <Sparkles size={13} className="text-[#9ba0f5]" />
-            <h3 className="text-[14px] font-semibold tracking-tight text-[#eef0f3]">
+            <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[24px] leading-tight">
               Or scan a sample right now
             </h3>
             <span className="ml-auto text-[11px] text-[#eef0f3]/40">
@@ -1119,7 +1120,7 @@ function EmptyState({ onUpload }: { onUpload: () => void }) {
         <PhaseSimulation />
 
         <div className="glass rounded-3xl p-5">
-          <h3 className="text-[14px] font-semibold tracking-tight text-[#eef0f3]">
+          <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[24px] leading-tight">
             What Vigilant checks
           </h3>
           <div className="mt-3.5 flex flex-col gap-2.5">
@@ -1180,3 +1181,50 @@ function EmptyState({ onUpload }: { onUpload: () => void }) {
     </div>
   );
 }
+
+/* VIGILANT_CRYSTAL_FILTER_START */
+function CrystalGlassFilter() {
+  const feRef = useRef<SVGFEImageElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    let objURL: string | null = null;
+    fetch("/crystal-map.png")
+      .then((res) => res.blob())
+      .then((blob) => {
+        if (!active || !feRef.current) return;
+        objURL = URL.createObjectURL(blob);
+        feRef.current.setAttribute("href", objURL);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      if (objURL) URL.revokeObjectURL(objURL);
+    };
+  }, []);
+
+  return (
+    <svg style={{ position: "absolute", width: 0, height: 0 }} aria-hidden="true">
+      <filter
+        id="lg-crystal"
+        x="-50%"
+        y="-50%"
+        width="200%"
+        height="200%"
+        primitiveUnits="objectBoundingBox"
+        colorInterpolationFilters="sRGB"
+      >
+        <feImage ref={feRef} x="-50%" y="-50%" width="200%" height="200%" result="map" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.02" result="blur" />
+        <feDisplacementMap
+          in="blur"
+          in2="map"
+          scale="0.8"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </svg>
+  );
+}
+/* VIGILANT_CRYSTAL_FILTER_END */

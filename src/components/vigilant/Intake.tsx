@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import jsSHA256 from "js-sha256";
+import { useRuns } from "@/lib/vigilant/runs";
 import { useVigilant } from "@/lib/vigilant/store";
 import { ARTIFACTS, HF_REPO, KNOWN_CACHE, buildUploadArtifact, guessFormat } from "@/lib/vigilant/data";
 import type { Artifact, BaseVerdict, HFRepoFile } from "@/lib/vigilant/types";
@@ -146,6 +147,14 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
   // --- NEW BATCH SCAN STATE ---
   const [selectedFiles, setSelectedFiles] = useState<Set<string>>(new Set());
   const [confirmBatch, setConfirmBatch] = useState(false);
+  const [pendingRun, setPendingRun] = useState<null | { kind: "local" | "rescan" | "batch" }>(null);
+  const [runName, setRunName] = useState("");
+  const createRun = useRuns((s) => s.createRun);
+
+  const openNameRunModal = (kind: "local" | "rescan" | "batch", defaultName: string) => {
+    setRunName(defaultName);
+    setPendingRun({ kind });
+  };
 
   const handleFile = useCallback(async (file: File) => {
     cancelRef.current = { cancelled: false };
@@ -225,26 +234,66 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
   };
 
   const executeBatchScan = () => {
-    const filesToScan = tree?.filter((f) => selectedFiles.has(f.path)) || [];
-    let firstId: string | null = null;
-    
-    filesToScan.forEach((f) => {
-      const verdict: BaseVerdict =
-        f.precheck === "malicious" ? "malicious" : f.precheck === "review" ? "review" : "clean";
-      const art = buildUploadArtifact({
-        name: f.name,
-        format: f.format,
-        sizeMB: f.sizeMB,
-        sha256: f.lfsOid,
-        verdict,
-        cacheHit: !!KNOWN_CACHE[f.lfsOid],
-      });
-      if (!firstId) firstId = art.id;
-      addArtifact(art);
-    });
+    const m = url.match(/huggingface\.co\/([\w.-]+\/[\w.-]+)/i);
+    const defaultName = m ? `HF · ${m[1]}` : `HF Batch (${selectedFiles.size} files)`;
+    openNameRunModal("batch", defaultName);
+  };
 
-    if (firstId) select(firstId);
-    toast({ title: `Queued ${filesToScan.length} files for scan`, detail: "Batch sent to workstation.", kind: "info" });
+  const confirmAndSaveRun = () => {
+    if (!pendingRun) return;
+    const finalName = runName.trim() || `Run ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+
+    if (pendingRun.kind === "batch") {
+      const filesToScan = tree?.filter((f) => selectedFiles.has(f.path)) || [];
+      const createdIds: string[] = [];
+
+      filesToScan.forEach((f) => {
+        const verdict: BaseVerdict =
+          f.precheck === "malicious" ? "malicious" : f.precheck === "review" ? "review" : "clean";
+        const art = buildUploadArtifact({
+          name: f.name,
+          format: f.format,
+          sizeMB: f.sizeMB,
+          sha256: f.lfsOid,
+          verdict,
+          cacheHit: !!KNOWN_CACHE[f.lfsOid],
+        });
+        createdIds.push(art.id);
+        addArtifact(art);
+      });
+
+      if (createdIds.length > 0) {
+        createRun(finalName, createdIds);
+        select(createdIds[0]);
+      }
+      toast({ title: `Run "${finalName}" started`, detail: `Queued ${filesToScan.length} files for scan.`, kind: "info" });
+      setPendingRun(null);
+      onClose();
+      return;
+    }
+
+    if (pendingRun.kind === "rescan") {
+      const clone = forceRescan(sha);
+      if (clone) {
+        createRun(finalName, [clone.id]);
+      }
+      setPendingRun(null);
+      onClose();
+      return;
+    }
+
+    const art = buildUploadArtifact({
+      name: fileName,
+      format: guessFormat(fileName),
+      sizeMB: 42 + (sha.charCodeAt(0) % 900),
+      sha256: sha,
+      verdict: simVerdictFor(fileName),
+    });
+    addArtifact(art);
+    createRun(finalName, [art.id]);
+    select(art.id);
+    toast({ title: `Run "${finalName}" started`, detail: `Scanning ${fileName}…`, kind: "info" });
+    setPendingRun(null);
     onClose();
   };
 
@@ -341,7 +390,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                   </button>
                   <button
                     className="btn-glass inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#eef0f3]/85"
-                    onClick={() => { forceRescan(sha); onClose(); }}
+                    onClick={() => openNameRunModal("rescan", `${fileName || "Model"} Re-scan`)}
                   >
                     <RefreshCw size={12} /> Re-scan anyway
                   </button>
@@ -359,18 +408,7 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
                 <div className="mt-3 flex flex-wrap items-center gap-2.5">
                   <button
                     className="btn-liquid inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-[13px] font-semibold"
-                    onClick={() => {
-                      const art = buildUploadArtifact({
-                        name: fileName,
-                        format: guessFormat(fileName),
-                        sizeMB: 42 + (sha.charCodeAt(0) % 900),
-                        sha256: sha,
-                        verdict: simVerdictFor(fileName),
-                      });
-                      addArtifact(art);
-                      select(art.id);
-                      onClose();
-                    }}
+                    onClick={() => openNameRunModal("local", fileName ? `Scan · ${fileName}` : "Local Model Run")}
                   >
                     <FileDown size={14} /> Start scan
                   </button>
@@ -486,6 +524,64 @@ function IntakeBody({ onClose }: { onClose: () => void }) {
           </div>
         )}
       </div>
-    </div>
+    
+      {pendingRun && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
+          onClick={() => setPendingRun(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Name this run"
+            onClick={(e) => e.stopPropagation()}
+            className="glass-deep w-full max-w-md rounded-2xl p-5 text-[#eef0f3]"
+            style={{
+              background: "linear-gradient(145deg, rgba(8, 18, 34, 0.78) 0%, rgba(2, 7, 16, 0.86) 100%)",
+              backdropFilter: "blur(18px) url(#lg-filter) saturate(1.55) brightness(1.06)",
+              WebkitBackdropFilter: "blur(18px) saturate(1.55) brightness(1.06)",
+            }}
+          >
+            <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+              Name this scan run
+            </h3>
+            <p className="mt-1 text-xs text-[#eef0f3]/55">
+              Save this run to track its files in the sidebar Runs dropdown.
+            </p>
+
+            <input
+              autoFocus
+              type="text"
+              value={runName}
+              onChange={(e) => setRunName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") confirmAndSaveRun();
+                if (e.key === "Escape") setPendingRun(null);
+              }}
+              placeholder="e.g. Qwen2.5 LoRA Audit"
+              className="glass-soft mt-4 h-10 w-full rounded-xl px-3 text-sm text-[#eef0f3] outline-none placeholder:text-[#eef0f3]/35 focus:border-sky-400/50"
+            />
+
+            <div className="mt-4 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingRun(null)}
+                className="btn-glass h-9 rounded-xl px-4 text-xs font-medium text-[#eef0f3]/75"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmAndSaveRun}
+                className="btn-glass h-9 rounded-xl border-sky-400/40 bg-sky-500/15 px-4 text-xs font-semibold text-[#eef0f3]"
+              >
+                Save &amp; Start Scan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      </div>
   );
 }

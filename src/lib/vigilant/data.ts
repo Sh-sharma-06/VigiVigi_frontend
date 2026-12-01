@@ -1202,9 +1202,9 @@ export const COVERAGE_NOT_CHECKED = [
 
 export const FORMAT_TAG_COLOR: Record<string, string> = {
   PICKLE: "text-rose-200 border-rose-300/30 bg-rose-400/10",
-  KERAS: "text-fuchsia-200 border-fuchsia-300/30 bg-fuchsia-400/10",
-  HDF5: "text-purple-200 border-purple-300/30 bg-purple-400/10",
-  GGUF: "text-violet-200 border-violet-300/30 bg-violet-400/10",
+  KERAS: "text-sky-200 border-sky-300/30 bg-sky-400/10",
+  HDF5: "text-cyan-200 border-cyan-300/30 bg-cyan-400/10",
+  GGUF: "text-blue-200 border-blue-300/30 bg-blue-400/10",
   ONNX: "text-emerald-200 border-emerald-300/30 bg-emerald-400/10",
   SAFETENSORS: "text-emerald-100 border-emerald-200/30 bg-emerald-300/10",
   PYTORCH_ZIP: "text-orange-200 border-orange-300/30 bg-orange-400/10",

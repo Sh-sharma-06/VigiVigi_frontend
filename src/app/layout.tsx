@@ -47,6 +47,15 @@ export default function RootLayout({
         {/* Obsidian ambient scene — static painted aurora + flash dots.
             Everything except the tiny dots is static, so the glass panels
             never re-blur moving layers — buttery smooth by design. */}
+                <svg className="sr-only" aria-hidden="true" width="0" height="0">
+          <defs>
+            <filter id="lg-filter" x="-15%" y="-15%" width="130%" height="130%" colorInterpolationFilters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0018 0.0022" numOctaves={1} seed={92} result="noise" />
+              <feGaussianBlur in="noise" stdDeviation="6" result="blurred" />
+              <feDisplacementMap in="SourceGraphic" in2="blurred" scale={32} xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
         <div aria-hidden className="bg-scene">
           <div className="bg-grid" />
           <div className="bg-aurora" />

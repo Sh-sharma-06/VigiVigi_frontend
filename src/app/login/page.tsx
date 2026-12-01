@@ -44,7 +44,7 @@ export default function LoginPage() {
       setTimeout(() => {
         setLoading(false)
         setResetSent(true)
-      }, 550)
+      }, 0)
       return
     }
 
@@ -68,7 +68,7 @@ export default function LoginPage() {
     setTimeout(() => {
       setLoading(false)
       completeAuth(email.trim(), fullName.trim() || email.split('@')[0], 'email')
-    }, 550)
+    }, 0)
   }
 
   const handleSSO = (provider: 'Google' | 'Apple' | 'GitHub') => {
@@ -77,7 +77,7 @@ export default function LoginPage() {
     setTimeout(() => {
       setSsoProvider(null)
       completeAuth(`user@${provider.toLowerCase()}.vigilant.ai`, `${provider} User`, provider.toLowerCase())
-    }, 600)
+    }, 0)
   }
 
   const inputStyle: React.CSSProperties = {
@@ -86,7 +86,7 @@ export default function LoginPage() {
     borderRadius: 12,
     background: 'rgba(255, 255, 255, 0.04)',
     border: '1px solid rgba(255, 255, 255, 0.16)',
-    color: '#ffffff',
+    color: '#efe4cf',
     fontSize: 14,
     outline: 'none',
     transition: 'border-color 0.2s ease, background 0.2s ease',
@@ -98,12 +98,12 @@ export default function LoginPage() {
     gap: 8,
     padding: '8px 18px',
     borderRadius: 999,
-    border: '1px solid rgba(255, 255, 255, 0.35)',
-    background: 'rgba(255, 255, 255, 0.03)',
-    backdropFilter: 'blur(12px) saturate(1.4)',
-    WebkitBackdropFilter: 'blur(12px) saturate(1.4)',
-    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.2)',
-    color: '#ffffff',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%)',
+    backdropFilter: 'blur(2px) url(#lg-filter) saturate(1.45) brightness(1.06)',
+    WebkitBackdropFilter: 'blur(6px) saturate(1.45) brightness(1.06)',
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.28)',
+    color: '#efe4cf',
     fontSize: 13.5,
     fontWeight: 500,
     textDecoration: 'none',
@@ -116,9 +116,11 @@ export default function LoginPage() {
         position: 'relative',
         minHeight: '100vh',
         width: '100%',
-        background: '#05040c',
+        background: '#000000',
+        isolation: 'isolate',
+        overflow: 'hidden',
         fontFamily: '"Inter", "Helvetica Neue", Arial, system-ui, sans-serif',
-        color: '#ffffff',
+        color: '#efe4cf',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -128,59 +130,83 @@ export default function LoginPage() {
         WebkitFontSmoothing: 'antialiased',
       }}
     >
+      {/* VIGILANT_LOGIN_VIDEO_BG_START */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: -1,
+          overflow: 'hidden',
+          background: '#000000',
+          pointerEvents: 'none',
+        }}
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          src="/login-bg.mp4"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.82,
+            mixBlendMode: 'screen',
+            filter: 'hue-rotate(54deg) contrast(1.95) brightness(0.72) saturate(2.0)',
+            transform: 'scale(1.03)',
+          }}
+        />
+        {/* VIGILANT_SUN_MASK_START */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'radial-gradient(ellipse 34% 34% at 48% 16%, #000000 0%, #000000 48%, rgba(0, 0, 0, 0.85) 68%, transparent 100%), linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.65) 14%, transparent 36%)',
+          }}
+        />
+        {/* VIGILANT_SUN_MASK_END */}
+      </div>
+      {/* VIGILANT_LOGIN_VIDEO_BG_END */}
       <style>{`
         .v-glow-glass {
           transition: box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.15s ease;
         }
         .v-glow-glass:hover {
-          border-color: rgba(139, 92, 246, 0.55) !important;
-          background: rgba(76, 29, 149, 0.22) !important;
-          box-shadow: 0 0 22px rgba(91, 33, 182, 0.55), inset 0 1px 0 rgba(196, 181, 253, 0.25) !important;
+          border-color: rgba(14, 165, 233, 0.55) !important;
+          background: rgba(3, 105, 161, 0.24) !important;
+          box-shadow: 0 0 22px rgba(2, 132, 199, 0.55), inset 0 1px 0 rgba(186, 230, 253, 0.28) !important;
         }
         .v-glow-glass:active {
           transform: scale(0.985);
-          border-color: rgba(167, 139, 250, 0.75) !important;
-          background: rgba(76, 29, 149, 0.36) !important;
-          box-shadow: 0 0 30px rgba(109, 40, 217, 0.78), inset 0 0 12px rgba(91, 33, 182, 0.45) !important;
+          border-color: rgba(56, 189, 248, 0.78) !important;
+          background: rgba(3, 105, 161, 0.36) !important;
+          box-shadow: 0 0 30px rgba(14, 165, 233, 0.75), inset 0 0 12px rgba(3, 105, 161, 0.45) !important;
         }
         .v-glow-primary {
           transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
         }
         .v-glow-primary:hover {
-          border-color: rgba(139, 92, 246, 0.7) !important;
-          box-shadow: 0 0 26px rgba(91, 33, 182, 0.68), 0 0 10px rgba(124, 58, 237, 0.42) !important;
+          border-color: rgba(56, 189, 248, 0.72) !important;
+          box-shadow: 0 0 26px rgba(2, 132, 199, 0.68), 0 0 10px rgba(14, 165, 233, 0.42) !important;
         }
         .v-glow-primary:active {
           transform: scale(0.985);
-          box-shadow: 0 0 34px rgba(109, 40, 217, 0.9), 0 0 14px rgba(139, 92, 246, 0.6) !important;
+          box-shadow: 0 0 34px rgba(14, 165, 233, 0.9), 0 0 14px rgba(56, 189, 248, 0.62) !important;
         }
       `}</style>
       {/* Looping Coverpage Video Background */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        poster="/cover/assets/hero-mesh.jpg"
-        style={{
-          position: 'fixed',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          opacity: 0.42,
-          zIndex: 0,
-        }}
-      >
-        <source src="/cover/assets/hero-mesh.mp4" type="video/mp4" />
-      </video>
+      
 
       {/* Subtle Dark Vignette (No Neon Colors) */}
       <div
         style={{
           position: 'fixed',
           inset: 0,
-          background: 'linear-gradient(180deg, rgba(5,4,12,0.52) 0%, rgba(5,4,12,0.82) 100%)',
+          background: 'linear-gradient(180deg, rgba(2,7,15,0.56) 0%, rgba(2,18,38,0.84) 100%)',
           zIndex: 1,
         }}
       />
@@ -211,23 +237,110 @@ export default function LoginPage() {
         </button>
       </div>
 
+      {/* High-refraction SVG filter for Sign-in slab */}
+      <svg style={{ position: 'absolute', width: 0, height: 0 }} aria-hidden="true">
+        <defs>
+          <filter id="lg-dist" x="-15%" y="-15%" width="130%" height="130%" colorInterpolationFilters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.0022 0.0028"
+              numOctaves={1}
+              seed={92}
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="6" result="blurred" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="blurred"
+              scale={26}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+          <filter id="lg-dist-rim" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.0032 0.0038"
+              numOctaves={1}
+              seed={92}
+              result="rimNoise"
+            />
+            <feGaussianBlur in="rimNoise" stdDeviation="5" result="rimBlurred" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="rimBlurred"
+              scale={68}
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       {/* Monochrome Liquid-Glass Card */}
       <div
         style={{
           position: 'relative',
           zIndex: 5,
+          isolation: 'isolate',
           width: '100%',
           maxWidth: 420,
-          borderRadius: 26,
+          borderRadius: 34,
           padding: '36px 32px',
-          background: 'rgba(255, 255, 255, 0.04)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          backdropFilter: 'blur(26px) saturate(1.55)',
-          WebkitBackdropFilter: 'blur(26px) saturate(1.55)',
-          boxShadow:
-            'inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 28px 80px rgba(0, 0, 0, 0.65)',
+          background: 'transparent',
+          border: 'none',
+          boxShadow: '0 12px 32px rgba(0, 0, 0, 0.42), 0 0 24px rgba(0, 0, 0, 0.22)',
+          overflow: 'hidden',
+          transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2)',
         }}
       >
+        {/* VIGILANT_LG_LAYERS_START */}
+        {/* Layer 1: Clear optical refraction across the full glass slab */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: -3,
+            borderRadius: 'inherit',
+            backdropFilter: 'blur(0.4px) url(#lg-dist) blur(0.4px) saturate(1.06) brightness(1.03)',
+            WebkitBackdropFilter: 'blur(6px) saturate(1.45) brightness(1.04)',
+            isolation: 'isolate',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Layer 2: Wide, smoothly feathered outer refraction border */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: -2,
+            borderRadius: 'inherit',
+            backdropFilter: 'blur(0.3px) url(#lg-dist-rim) blur(0.45px) saturate(1.12) brightness(1.06)',
+            WebkitBackdropFilter: 'blur(4px) saturate(1.85) brightness(1.12)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 64% 64% at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.78) 68%, #000000 100%)',
+            maskImage:
+              'radial-gradient(ellipse 64% 64% at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.78) 68%, #000000 100%)',
+            isolation: 'isolate',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* Layer 3: Ultra-subtle hairline edge */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: -1,
+            borderRadius: 'inherit',
+            boxShadow:
+              'inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+            pointerEvents: 'none',
+          }}
+        />
+        {/* VIGILANT_LG_LAYERS_END */}
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
           <div
             style={{
@@ -271,10 +384,12 @@ export default function LoginPage() {
                     gap: 6,
                     padding: '10px 12px',
                     borderRadius: 12,
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.16)',
-                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
-                    color: '#ffffff',
+                    background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 100%)',
+                    border: '1px solid rgba(255, 255, 255, 0.10)',
+                    backdropFilter: 'blur(2px) url(#lg-filter) saturate(1.45) brightness(1.06)',
+                    WebkitBackdropFilter: 'blur(6px) saturate(1.45) brightness(1.06)',
+                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.24)',
+                    color: '#efe4cf',
                     fontSize: 13,
                     fontWeight: 500,
                     cursor: 'pointer',
@@ -329,9 +444,12 @@ export default function LoginPage() {
                 width: '100%',
                 padding: '12px',
                 borderRadius: 999,
-                background: 'rgba(255, 255, 255, 0.92)',
-                border: 'none',
-                color: '#05040c',
+                background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(139, 92, 246, 0.14) 100%)',
+                border: '1px solid rgba(147, 197, 253, 0.35)',
+                backdropFilter: 'blur(2px) url(#lg-filter) saturate(1.5) brightness(1.08)',
+                WebkitBackdropFilter: 'blur(6px) saturate(1.5) brightness(1.08)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.32)',
+                color: '#eef0f3',
                 fontSize: 14,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -435,9 +553,12 @@ export default function LoginPage() {
                 width: '100%',
                 padding: '12px',
                 borderRadius: 999,
-                background: 'rgba(255, 255, 255, 0.92)',
-                border: '1px solid rgba(255, 255, 255, 0.95)',
-                color: '#05040c',
+                background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(139, 92, 246, 0.14) 100%)',
+                border: '1px solid rgba(147, 197, 253, 0.35)',
+                backdropFilter: 'blur(2px) url(#lg-filter) saturate(1.5) brightness(1.08)',
+                WebkitBackdropFilter: 'blur(6px) saturate(1.5) brightness(1.08)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.32)',
+                color: '#eef0f3',
                 fontSize: 14,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -465,7 +586,7 @@ export default function LoginPage() {
                   setError(null)
                   setMode('register')
                 }}
-                style={{ background: 'none', border: 'none', color: '#ffffff', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#efe4cf', fontWeight: 600, cursor: 'pointer' }}
               >
                 Register
               </button>
@@ -480,7 +601,7 @@ export default function LoginPage() {
                   setResetSent(false)
                   setMode('signin')
                 }}
-                style={{ background: 'none', border: 'none', color: '#ffffff', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: 'none', border: 'none', color: '#efe4cf', fontWeight: 600, cursor: 'pointer' }}
               >
                 Sign in
               </button>

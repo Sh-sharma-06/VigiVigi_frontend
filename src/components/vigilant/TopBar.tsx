@@ -90,13 +90,13 @@ export function TopBar() {
             <button
               onClick={purgeQuarantine}
               disabled={purging}
-              title={`Live Server Storage: ${disk.freeGB} GB free of ${disk.totalGB ?? "?"} GB (${disk.usedPct}% used) · /tmp: ${disk.tmpFreeGB ?? "?"} GB free · Quarantine: ${disk.quarantineMB} MB — Click to purge`}
+              title={`Zero-OOM HTTP Range Extraction Active (headers & .pkl only) · Quarantine cache: ${disk.quarantineMB} MB — Click to purge`}
               className={`btn-glass inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium ${
                 disk.usedPct >= 90 ? "border-amber-300/35 text-amber-200" : "text-[#eef0f3]/75"
               }`}
             >
               <HardDrive size={13} className={disk.usedPct >= 90 ? "text-amber-300" : "text-[#9ba0f5]"} />
-              <span className="hidden md:inline">{disk.freeGB} GB free · {disk.usedPct}%</span>
+              <span className="hidden md:inline">Zero-OOM · Range Stream</span>
               <Trash2 size={11.5} className="opacity-70" />
             </button>
           )}

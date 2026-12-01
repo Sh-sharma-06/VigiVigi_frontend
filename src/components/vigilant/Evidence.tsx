@@ -295,7 +295,7 @@ function ArchiveTab({ a }: { a: Artifact }) {
   const verdictStyle = (v: string) =>
     v === "BLOCKED" ? "text-rose-300 bg-rose-400/10 border-rose-300/30"
     : v === "NEEDS REVIEW" ? "text-amber-300 bg-amber-400/10 border-amber-300/30"
-    : v === "INFO" ? "text-fuchsia-200 bg-fuchsia-400/10 border-fuchsia-300/25"
+    : v === "INFO" ? "text-sky-200 bg-sky-400/10 border-violet-300/25"
     : "text-emerald-300 bg-emerald-400/[0.08] border-emerald-300/25";
 
   const fmtBytes = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(2)} MB` : b >= 1024 ? `${(b / 1024).toFixed(1)} KB` : `${b} B`);

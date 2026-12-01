@@ -8,6 +8,7 @@ import { TopBar } from "@/components/vigilant/TopBar";
 import { Workstation } from "@/components/vigilant/Workstation";
 import { IntakeModal, setPendingDrop } from "@/components/vigilant/Intake";
 import { Toasts } from "@/components/vigilant/bits";
+import { RealGlassBridge } from "@/components/vigilant/RealGlassBridge";
 
 export default function Page() {
   const [dragging, setDragging] = useState(false);
@@ -87,6 +88,7 @@ export default function Page() {
       <Workstation />
 
       <IntakeModal />
+      <RealGlassBridge />
       <Toasts />
 
       {dragging && (

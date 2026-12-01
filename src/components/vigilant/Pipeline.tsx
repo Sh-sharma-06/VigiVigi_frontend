@@ -144,7 +144,7 @@ function Pipeline({ a }: { a: Artifact }) {
               key={sp}
               onClick={() => setSpeed(sp as 1 | 0.5)}
               className={`rounded-full px-2 py-0.5 text-[11.5px] font-bold transition ${
-                speed === sp ? "bg-fuchsia-500/25 text-[#f7eef4] ring-1 ring-fuchsia-300/40" : "text-[#94919f] hover:text-white"
+                speed === sp ? "bg-sky-500/20 text-[#f7eef4] ring-1 ring-sky-300/40" : "text-[#94919f] hover:text-white"
               }`}
             >
               {sp}x
@@ -193,7 +193,7 @@ function Pipeline({ a }: { a: Artifact }) {
               key={lane}
               className={`rounded-md px-2 py-0.5 font-mono text-[11.5px] transition-all ${
                 run?.lane === lane
-                  ? "bg-fuchsia-500/25 text-[#f7eef4] ring-1 ring-fuchsia-300/50 shadow-[0_0_16px_rgba(201,99,224,0.55)]"
+                  ? "bg-sky-500/20 text-[#f7eef4] ring-1 ring-sky-300/45 shadow-[0_0_16px_rgba(139,92,246,0.55)]"
                   : "bg-white/[0.04] text-[#6c697d]"
               }`}
             >
@@ -242,7 +242,7 @@ function NodeCard({ a, i, status, run }: { a: Artifact; i: number; status: Stage
     : { t: "QUEUED", c: "#837f93" };
 
   const accent =
-    status === "active" ? "border-fuchsia-300/45 node-active" :
+    status === "active" ? "border-violet-300/45 node-active" :
     status === "done" ? "border-emerald-300/25" :
     status === "skipped" ? "border-sky-300/20 opacity-75" :
     "border-white/[0.08] opacity-80";
@@ -256,7 +256,7 @@ function NodeCard({ a, i, status, run }: { a: Artifact; i: number; status: Stage
       <div className="flex items-center gap-2">
         <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/[0.07] font-mono text-[12.5px] font-bold text-[#f0ebf2]">{i}</span>
         <Icon size={16} className={`shrink-0 ${status === "active" ? "text-[#f7b8d0]" : status === "done" ? "text-emerald-300" : status === "skipped" ? "text-sky-300" : "text-[#837f93]"}`} />
-        <span className={`ml-auto shrink-0 rounded px-1.5 py-px text-[11.5px] font-bold tracking-wider ${status === "active" ? "bg-fuchsia-400/20 text-fuchsia-200" : ""}`} style={{ color: status === "active" ? undefined : badge.c }}>
+        <span className={`ml-auto shrink-0 rounded px-1.5 py-px text-[11.5px] font-bold tracking-wider ${status === "active" ? "bg-violet-400/20 text-sky-200" : ""}`} style={{ color: status === "active" ? undefined : badge.c }}>
           {badge.t}
         </span>
       </div>
@@ -364,7 +364,7 @@ function NodeDrawer({ a, i, run, onClose }: { a: Artifact; i: number; run: ScanR
   const st = a.plan.stages[i];
   const doneMs = run?.status === "done" ? st.ms : (run?.stageElapsed[i] ?? 0);
   return (
-    <div className="rise-in mt-4 rounded-2xl border border-fuchsia-300/20 bg-black/35 p-4">
+    <div className="rise-in mt-4 rounded-2xl border border-sky-300/20 bg-black/35 p-4">
       <div className="flex items-center gap-2">
         <span className="text-[12.5px] font-bold text-[#f4f0f6]">Stage {i} inspector — {st.title}</span>
         <span className="glass-chip"><Timer size={10} /> {doneMs.toFixed(0)} ms @1x</span>

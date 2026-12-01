@@ -241,7 +241,7 @@ export function PhaseReplay({ a, autoPlay = false }: { a: Artifact; autoPlay?: b
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#7c6fe6] shadow-[0_0_10px_rgba(124,111,230,0.9)]" />
         </span>
         <div className="min-w-0">
-          <h3 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+          <h3 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[26px] leading-tight">
             How this file was scanned
           </h3>
           <p className="text-xs leading-4 text-[#eef0f3]/50">

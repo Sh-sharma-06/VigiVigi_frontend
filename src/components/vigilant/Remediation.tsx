@@ -183,7 +183,7 @@ function Allowlist({ a, st }: { a: import("@/lib/vigilant/types").Artifact; st: 
         value={justification}
         onChange={(e) => setJustification(e.target.value)}
         placeholder='Justification note (required) — e.g. "Reviewed co_names; Lambda only performs 1/255 pixel rescaling"'
-        className="inset-panel mb-2 w-full px-2.5 py-2 text-[12.5px] text-[#f4f0f6] outline-none placeholder:text-[#726f83] focus:border-fuchsia-300/40"
+        className="inset-panel mb-2 w-full px-2.5 py-2 text-[12.5px] text-[#f4f0f6] outline-none placeholder:text-[#726f83] focus:border-sky-300/40"
       />
       <div className="mb-2 flex flex-wrap gap-1.5">
         {EXPIRY_OPTIONS.map((o) => (
@@ -191,7 +191,7 @@ function Allowlist({ a, st }: { a: import("@/lib/vigilant/types").Artifact; st: 
             key={o}
             onClick={() => setExpiry(o)}
             className={`flex items-center gap-1 rounded-full px-2 py-1 text-[11.5px] font-medium transition ${
-              expiry === o ? "bg-fuchsia-500/25 text-[#f7eef4] ring-1 ring-fuchsia-300/40" : "bg-white/[0.04] text-[#94919f] hover:text-white"
+              expiry === o ? "bg-sky-500/20 text-[#f7eef4] ring-1 ring-sky-300/40" : "bg-white/[0.04] text-[#94919f] hover:text-white"
             }`}
           >
             {o.includes("Days") ? <CalendarClock size={10} /> : <Tag size={10} />} {o}
@@ -260,7 +260,7 @@ function FalsePositive({ a, st }: { a: import("@/lib/vigilant/types").Artifact; 
           {BUCKETS.map((b) => (
             <button
               key={b.id}
-              className="w-full rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 text-left transition hover:border-fuchsia-300/40 hover:bg-fuchsia-500/[0.08]"
+              className="w-full rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 text-left transition hover:border-sky-300/40 hover:bg-violet-500/[0.09]"
               onClick={() => { reportFP(a.id, b.id); setOpen(false); }}
               disabled={reporting}
             >

@@ -226,6 +226,8 @@ export const useVigilant = create<VigilantState>((set, get) => ({
         sha256: a.sha256,
         format: a.format,
         sizeMB: a.sizeMB,
+        url: (a as any).url || (a as any).hfUrl || (a as any).sourceUrl || (typeof (a as any).source === "string" && (a as any).source.startsWith("http") ? (a as any).source : undefined),
+        repoId: (a as any).repoId || (a as any).repo || undefined,
       }),
     })
       .then(async (res) => {

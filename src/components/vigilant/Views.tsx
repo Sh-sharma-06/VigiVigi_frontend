@@ -136,12 +136,12 @@ export function HistoryView() {
                   </td>
                   <td className="px-3 py-2">
                     <button
-                      className={`text-[13px] font-semibold ${r.queue ? "text-[#f0ebf2] underline decoration-fuchsia-400/60 underline-offset-4" : "text-[#b3afbf] hover:text-white"}`}
+                      className={`text-[13px] font-semibold ${r.queue ? "text-[#f0ebf2] underline decoration-violet-400/60 underline-offset-4" : "text-[#b3afbf] hover:text-white"}`}
                       onClick={() => { if (r.queue) { select(r.id); setView(r.verdict === "review" ? "review" : "investigate"); } else { toast({ title: "Archived scan", detail: `${r.name} is in long-term corpus storage (not in the live queue).`, kind: "info" }); } }}
                     >
                       {r.name}
                     </button>
-                    {r.queue && <span className="ml-1.5 rounded bg-fuchsia-400/15 px-1 py-px text-[10px] font-bold text-fuchsia-200">LIVE</span>}
+                    {r.queue && <span className="ml-1.5 rounded bg-sky-400/15 px-1 py-px text-[10px] font-bold text-sky-200">LIVE</span>}
                   </td>
                   <td className="px-3 py-2 text-[11.5px] text-[#94919f]">{r.format}</td>
                   <td className="px-3 py-2 font-mono text-[11.5px] text-[#b3afbf]">{fmtSize(r.sizeMB)}</td>
@@ -174,7 +174,7 @@ function ComparePanel({ a, b, onClose }: { a: HistoryRow; b: HistoryRow; onClose
     { label: "SHA-256", va: a.sha256.slice(0, 16) + "…", vb: b.sha256.slice(0, 16) + "…", diff: a.sha256 !== b.sha256 },
   ];
   return (
-    <div className="rise-in mb-4 rounded-2xl border border-fuchsia-300/25 bg-fuchsia-500/[0.06] p-4">
+    <div className="rise-in mb-4 rounded-2xl border border-violet-300/25 bg-sky-500/[0.07] p-4">
       <div className="mb-2 flex items-center gap-2">
         <GitCompareArrows size={14} className="text-[#ef95bb]" />
         <span className="text-[13px] font-bold text-[#f4f0f6]">Model Version Diff</span>

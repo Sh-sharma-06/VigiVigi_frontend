@@ -71,7 +71,7 @@ export function TopNav() {
             onClick={() => setPolicy(p.id)}
             className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-all ${
               policy === p.id
-                ? "bg-gradient-to-b from-white/20 to-fuchsia-500/25 text-[#f7eef4] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_14px_-4px_rgba(177,59,207,0.8)]"
+                ? "bg-gradient-to-b from-white/20 to-sky-500/20 text-[#f7eef4] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_14px_-4px_rgba(14,165,233,0.55)]"
                 : "text-[#94919f] hover:text-[#f0ebf2]"
             }`}
             title={

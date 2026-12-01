@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
-import { Search, Trash2, UploadCloud, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, Layers, Search, Trash2, UploadCloud, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useVigilant, effectiveStatus } from "@/lib/vigilant/store";
+import { useRuns } from "@/lib/vigilant/runs";
 import { fmtSize } from "@/lib/vigilant/format";
 import type { Artifact } from "@/lib/vigilant/types";
 import type { EffectiveStatus as Eff } from "@/lib/vigilant/store";
@@ -22,7 +23,7 @@ function segmentOf(a: Artifact, allow: Record<string, unknown>): SegmentKey {
   const eff = effectiveStatus(a, allow);
   if (eff === "malicious" || eff === "error") return "blocked";
   if (eff === "review") return "review";
-  return "safe"; // clean + allowlisted are safe to load
+  return "safe";
 }
 
 export function Sidebar() {
@@ -37,12 +38,46 @@ export function Sidebar() {
   const setSegmentFilter = useVigilant((s) => s.setSegmentFilter);
   const clearQueue = useVigilant((s) => s.clearQueue);
   const toast = useVigilant((s) => s.toast);
+  const runs = useRuns((s) => s.runs);
+  const activeRunId = useRuns((s) => s.activeRunId);
+  const setActiveRunId = useRuns((s) => s.setActiveRunId);
+  const seedIfEmpty = useRuns((s) => s.seedIfEmpty);
+
+  useEffect(() => {
+    if (artifacts.length > 0) {
+      seedIfEmpty(artifacts.map((a) => a.id));
+    }
+  }, [artifacts, seedIfEmpty]);
+  const [runMenuOpen, setRunMenuOpen] = useState(false);
+  const runMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!runMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (runMenuRef.current && !runMenuRef.current.contains(e.target as Node)) {
+        setRunMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [runMenuOpen]);
+
+  const activeRun = useMemo(
+    () => runs.find((r) => r.id === activeRunId) ?? null,
+    [runs, activeRunId]
+  );
+
+  const scopedArtifacts = useMemo(() => {
+    if (!activeRun) return artifacts;
+    const idSet = new Set(activeRun.artifactIds);
+    return artifacts.filter((a) => idSet.has(a.id));
+  }, [artifacts, activeRun]);
 
   const segments: Segment[] = useMemo(() => {
     let safe = 0;
     let review = 0;
     let blocked = 0;
-    for (const a of artifacts) {
+    for (const a of scopedArtifacts) {
       const k = segmentOf(a, allow);
       if (k === "safe") safe++;
       else if (k === "review") review++;
@@ -71,25 +106,42 @@ export function Sidebar() {
         dotClass: "bg-[#c87a86] shadow-[0_0_8px_rgba(200,122,134,0.7)]",
       },
     ];
-  }, [artifacts, allow]);
+  }, [scopedArtifacts, allow]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return artifacts.filter((a) => {
+    return scopedArtifacts.filter((a) => {
       if (segmentFilter && segmentOf(a, allow) !== segmentFilter) return false;
       if (q && !a.name.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [artifacts, allow, search, segmentFilter]);
+  }, [scopedArtifacts, allow, search, segmentFilter]);
 
-  const total = artifacts.length || 1;
+  const total = scopedArtifacts.length || 1;
 
   return (
     <aside className="lg:sticky lg:top-[74px] lg:h-[calc(100vh-90px)]">
-      <div className="glass flex h-full min-h-0 min-w-0 flex-col gap-4 rounded-3xl p-4 lg:p-5">
+
+      <div
+        className="flex h-full min-h-0 min-w-0 flex-col gap-4 overflow-hidden p-4 lg:p-5"
+        style={{
+          borderRadius: "31px",
+          background: "rgba(255, 255, 255, 0)",
+          backdropFilter:
+            "blur(1.5px) url(#lg-filter) blur(2.5px) saturate(1.45) brightness(1.06)",
+          WebkitBackdropFilter:
+            "blur(4px) saturate(1.5) brightness(1.06)",
+          boxShadow: [
+            "inset 0 0 0 1px rgba(255, 255, 255, 0.06)",
+            "inset 1px 1px 0 rgba(255, 255, 255, 0.11)",
+            "inset 0 0 6px rgba(255, 255, 255, 0.02)",
+            "0 8px 32px rgba(0, 0, 0, 0.28)",
+          ].join(", "),
+        }}
+      >
         {/* Header */}
-        <div className="flex items-center gap-2">
-          <h2 className="text-[15px] font-semibold tracking-tight text-[#eef0f3]">
+        <div className="relative z-10 flex items-center gap-2">
+          <h2 className="font-semibold tracking-tight text-[#eef0f3] title-silver-gradient text-[26px] leading-tight">
             Scanned Files
           </h2>
           <span className="glass-soft rounded-full px-2 py-0.5 text-xs font-medium text-[#eef0f3]/65">
@@ -121,10 +173,83 @@ export function Sidebar() {
           )}
         </div>
 
+        {/* Run Selector (Liquid Glass Dropdown) */}
+        <div ref={runMenuRef} className="relative z-30">
+          <button
+            type="button"
+            onClick={() => setRunMenuOpen((o) => !o)}
+            className="btn-glass flex h-9 w-full items-center justify-between gap-2 rounded-xl px-3 text-xs font-medium text-[#eef0f3]/90"
+            aria-haspopup="listbox"
+            aria-expanded={runMenuOpen}
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              <Layers size={14} className="shrink-0 text-[#9ba0f5]" />
+              <span className="truncate">
+                {activeRun ? activeRun.name : "All Runs"}
+              </span>
+            </span>
+            <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-[#eef0f3]/55">
+              <span>{scopedArtifacts.length}</span>
+              <ChevronDown
+                size={13}
+                className={`transition-transform duration-150 ${runMenuOpen ? "rotate-180" : ""}`}
+              />
+            </span>
+          </button>
+
+          {runMenuOpen && (
+            <div
+              role="listbox"
+              className="runs-dropdown-glass nice-scroll absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-[216px] overflow-y-auto overscroll-contain rounded-xl p-1.5"
+            >
+              <button
+                type="button"
+                role="option"
+                aria-selected={activeRunId === "all"}
+                onClick={() => {
+                  setActiveRunId("all");
+                  setRunMenuOpen(false);
+                }}
+                className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs text-[#eef0f3]/90 transition-colors"
+              >
+                <span className="flex items-center gap-2 font-medium">
+                  {activeRunId === "all" && <Check size={12} className="text-[#9ba0f5]" />}
+                  All Runs
+                </span>
+                <span className="text-[11px] text-[#eef0f3]/50">{artifacts.length}</span>
+              </button>
+
+              {runs.map((r) => {
+                const count = artifacts.filter((a) => r.artifactIds.includes(a.id)).length;
+                const isSelected = activeRunId === r.id;
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      setActiveRunId(r.id);
+                      setRunMenuOpen(false);
+                    }}
+                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs text-[#eef0f3]/90 transition-colors"
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      {isSelected && <Check size={12} className="shrink-0 text-[#9ba0f5]" />}
+                      <span className="truncate font-medium">{r.name}</span>
+                    </span>
+                    <span className="ml-2 shrink-0 text-[11px] text-[#eef0f3]/50">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
         {/* Upload */}
         <button
           onClick={() => setIntakeOpen(true)}
-          className="flex h-10 w-full items-center gap-2.5 rounded-xl border border-dashed border-white/[0.16] px-3.5 text-sm font-medium text-[#eef0f3]/85 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.06] hover:text-[#eef0f3] active:scale-[0.98]"
+          className="relative z-10 flex h-10 w-full items-center gap-2.5 rounded-xl border border-dashed border-white/[0.16] px-3.5 text-sm font-medium text-[#eef0f3]/85 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.06] hover:text-[#eef0f3] active:scale-[0.98]"
         >
           <UploadCloud size={16} className="shrink-0 text-[#eef0f3]/50" />
           <span className="shrink-0 whitespace-nowrap">Upload model</span>
@@ -134,7 +259,7 @@ export function Sidebar() {
         </button>
 
         {/* Search */}
-        <div className="relative">
+        <div className="relative z-10">
           <Search
             size={15}
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#eef0f3]/40"
@@ -157,9 +282,9 @@ export function Sidebar() {
           )}
         </div>
 
-        {/* Horizontal safe / review / blocked bar (replaces donut) */}
+        {/* Horizontal safe / review / blocked bar */}
         <div
-          className="flex h-2 w-full gap-px overflow-hidden rounded-full bg-white/[0.08] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]"
+          className="relative z-10 flex h-2 w-full gap-px overflow-hidden rounded-full bg-white/[0.08] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)]"
           role="img"
           aria-label={`Safe ${segments[0].count}, needs review ${segments[1].count}, blocked ${segments[2].count}`}
         >
@@ -182,7 +307,7 @@ export function Sidebar() {
               )
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+        <div className="relative z-10 flex flex-wrap items-center gap-x-3.5 gap-y-1">
           {segments.map((s) => (
             <button
               key={s.key}
@@ -204,9 +329,9 @@ export function Sidebar() {
           ))}
         </div>
 
-        {/* File list — bounded flex item, so it really scrolls */}
+        {/* File list */}
         <div
-          className="nice-scroll -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-2 max-lg:max-h-72"
+          className="nice-scroll relative z-10 -mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-2 max-lg:max-h-72"
           role="list"
           aria-label="Scanned files"
         >
@@ -215,7 +340,7 @@ export function Sidebar() {
               No files match “{search}”.
             </p>
           ) : (
-            <div className="flex flex-col gap-0.5">
+            <div className="flex flex-col gap-1.5">
               {filtered.map((a) => {
                 const eff = effectiveStatus(a, allow);
                 const selected = a.id === selectedId;
@@ -224,11 +349,7 @@ export function Sidebar() {
                     key={a.id}
                     role="listitem"
                     onClick={() => select(a.id)}
-                    className={`group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-all duration-200 active:scale-[0.985] ${
-                      selected
-                        ? "border border-white/[0.14] bg-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
-                        : "border border-transparent hover:bg-white/[0.05]"
-                    }`}
+                    className="sidebar-file-tile group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left active:scale-[0.985]"
                     aria-current={selected ? "true" : undefined}
                   >
                     <StatusDot eff={eff} selected={selected} />

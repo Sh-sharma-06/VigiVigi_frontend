@@ -121,7 +121,7 @@ export function VerdictHeader() {
               contains_executable_code: {a.containsExecutableCode ? "YES" : "NO"}
             </span>
             {a.classification && (
-              <span className="rounded-md border border-fuchsia-300/30 bg-fuchsia-400/10 px-2 py-1 text-[12px] font-semibold text-fuchsia-200">
+              <span className="rounded-md border border-sky-300/30 bg-sky-400/10 px-2 py-1 text-[12px] font-semibold text-sky-200">
                 Classification: {a.classification}
               </span>
             )}
@@ -175,7 +175,7 @@ export function VerdictHeader() {
 
           {/* Coverage popover */}
           <div className="relative ml-auto">
-            <button className={`btn-ghost ${covOpen ? "!border-fuchsia-300/50 !text-fuchsia-200" : ""}`} onClick={() => setCovOpen((o) => !o)}>
+            <button className={`btn-ghost ${covOpen ? "!border-sky-300/45 !text-sky-200" : ""}`} onClick={() => setCovOpen((o) => !o)}>
               <Info size={12} /> Coverage Matrix <ChevronDown size={11} className={`transition-transform ${covOpen ? "rotate-180" : ""}`} />
             </button>
             {covOpen && (

@@ -29,13 +29,34 @@ export function EvidenceDrawer({
   onOpenChange: (b: boolean) => void;
   a: Artifact;
 }) {
+  const [contentReady, setContentReady] = useState(false);
+  const [refractive, setRefractive] = useState(false);
+
+  useEffect(() => {
+    if (!open) {
+      setRefractive(false);
+      setContentReady(false);
+      return;
+    }
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setContentReady(true));
+    });
+    const timer = window.setTimeout(() => setRefractive(true), 290);
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      window.clearTimeout(timer);
+    };
+  }, [open]);
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="glass-deep flex w-full flex-col gap-0 rounded-l-none border-white/[0.12] p-0 text-[#eef0f3] sm:max-w-[560px]"
+        className={`evidence-drawer-smooth ${refractive ? "evidence-drawer-refractive" : ""} flex w-full flex-col gap-0 !top-2 !bottom-2 !h-auto rounded-l-3xl overflow-hidden border-0 p-0 text-[#eef0f3] sm:max-w-[560px]`}
       >
-        <SheetHeader className="border-b border-white/[0.08] bg-white/[0.03] px-5 py-4">
+        <SheetHeader className="border-b border-white/[0.08] bg-transparent px-5 py-4">
           <SheetTitle className="flex items-center gap-2 text-base text-[#eef0f3]">
             <FileSearch size={16} className="text-[#9ba0f5]" />
             Technical Evidence
@@ -74,18 +95,28 @@ export function EvidenceDrawer({
           </TabsList>
 
           <div className="nice-scroll min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-4">
-            <TabsContent value="pipeline" className="mt-0">
-              <PipelineTab a={a} />
-            </TabsContent>
-            <TabsContent value="manifest" className="mt-0">
-              <ManifestTab a={a} />
-            </TabsContent>
-            <TabsContent value="opcodes" className="mt-0">
-              <OpcodesTab a={a} />
-            </TabsContent>
-            <TabsContent value="json" className="mt-0">
-              <RawJsonTab a={a} />
-            </TabsContent>
+            {contentReady ? (
+              <div className="animate-fade-in">
+                <TabsContent value="pipeline" className="mt-0">
+                  <PipelineTab a={a} />
+                </TabsContent>
+                <TabsContent value="manifest" className="mt-0">
+                  <ManifestTab a={a} />
+                </TabsContent>
+                <TabsContent value="opcodes" className="mt-0">
+                  <OpcodesTab a={a} />
+                </TabsContent>
+                <TabsContent value="json" className="mt-0">
+                  <RawJsonTab a={a} />
+                </TabsContent>
+              </div>
+            ) : (
+              <div className="space-y-3 pt-2 opacity-40">
+                <div className="h-14 rounded-xl bg-white/[0.06]" />
+                <div className="h-24 rounded-xl bg-white/[0.05]" />
+                <div className="h-20 rounded-xl bg-white/[0.04]" />
+              </div>
+            )}
           </div>
         </Tabs>
       </SheetContent>
@@ -280,7 +311,7 @@ function ManifestTab({ a }: { a: Artifact }) {
       <p className="mb-4 text-xs text-[#eef0f3]/50">
         {a.archive.length} entries inside the archive · uncompressed sizes
       </p>
-      <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
+      <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]">
         {a.archive.map((m, i) => {
           const isDir = m.path.endsWith("/");
           return (

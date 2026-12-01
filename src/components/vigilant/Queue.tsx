@@ -73,7 +73,7 @@ export function Queue() {
         <ShieldMark size={28} status='clean' />
         <span className="text-[21px] font-semibold tracking-tight text-white">Vigilant</span>
         <button
-          className="ml-auto grid h-8 w-8 place-items-center rounded-full border border-fuchsia-300/25 bg-fuchsia-500/10 text-[#f2b6cd] transition hover:bg-fuchsia-500/25"
+          className="ml-auto grid h-8 w-8 place-items-center rounded-full border border-violet-300/25 bg-violet-500/12 text-[#f2b6cd] transition hover:bg-sky-500/20"
           onClick={() => setIntakeOpen(true)}
           title="Upload file / HF URL"
         >
@@ -113,12 +113,12 @@ export function Queue() {
             onClick={() => { setFilterPill(p.id); setSegmentFilter(null); }}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-all ${
               filterPill === p.id && !segmentFilter
-                ? "border border-fuchsia-300/40 bg-fuchsia-500/15 text-[#f7eef4] shadow-[0_4px_14px_-6px_rgba(233,111,159,0.8)]"
-                : "border border-white/10 bg-white/[0.04] text-[#94919f] hover:border-fuchsia-300/25 hover:text-[#f0ebf2]"
+                ? "border border-sky-300/40 bg-sky-500/15 text-[#f7eef4] shadow-[0_4px_14px_-6px_rgba(139,92,246,0.55)]"
+                : "border border-white/10 bg-white/[0.04] text-[#94919f] hover:border-violet-300/25 hover:text-[#f0ebf2]"
             }`}
           >
             {p.label}
-            <span className={`rounded-full px-1 text-[10.5px] font-bold ${filterPill === p.id && !segmentFilter ? "bg-fuchsia-400/30 text-white" : "bg-white/10 text-[#a29fb1]"}`}>
+            <span className={`rounded-full px-1 text-[10.5px] font-bold ${filterPill === p.id && !segmentFilter ? "bg-sky-400/25 text-white" : "bg-white/10 text-[#a29fb1]"}`}>
               {pillCounts[p.id]}
             </span>
           </button>
@@ -261,7 +261,7 @@ function QueueRow({ id, selected, dimmed }: { id: string; selected: boolean; dim
       onClick={() => select(id)}
       className={`group relative mb-1.5 flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all ${
         selected
-          ? "border-fuchsia-300/35 bg-gradient-to-r from-fuchsia-500/[0.14] to-transparent shadow-[0_8px_24px_-12px_rgba(233,111,159,0.7)]"
+          ? "border-violet-300/35 bg-gradient-to-r from-sky-500/[0.14] to-transparent shadow-[0_8px_24px_-12px_rgba(14,165,233,0.5)]"
           : "border-transparent hover:border-white/10 hover:bg-white/[0.045]"
       } ${dimmed ? "opacity-35" : ""}`}
     >
@@ -301,7 +301,7 @@ function EmptyQueue() {
     <div className="rise-in mt-4 px-1">
       <button
         onClick={() => setIntakeOpen(true)}
-        className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-fuchsia-300/25 bg-fuchsia-500/[0.05] px-4 py-8 transition hover:border-fuchsia-300/50 hover:bg-fuchsia-500/[0.09]"
+        className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-violet-300/25 bg-violet-500/[0.06] px-4 py-8 transition hover:border-sky-300/45 hover:bg-fuchsia-500/[0.09]"
       >
         <span className="glow-breathe grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-[#e05588] to-[#822850] text-white">
           <Plus size={22} />
