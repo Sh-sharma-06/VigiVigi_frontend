@@ -1,22 +1,48 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
 
 export default function CoverPage() {
+  const router = useRouter()
   const [loaded, setLoaded] = useState(false)
   const [mounted, setMounted] = useState(true)
+  const [navigating, setNavigating] = useState(false)
+  const [stage, setStage] = useState<'intro' | 'landing'>('intro')
+
+  const goToLogin = useCallback(() => {
+    setNavigating(true)
+    // Let the browser paint the liquid-glass 3-dot slab before starting route navigation
+    setTimeout(() => {
+      router.push('/login')
+    }, 60)
+  }, [router])
 
   useEffect(() => {
-    // Safety fallback so the loader never gets stuck
+    router.prefetch('/login')
     const fallback = setTimeout(() => setLoaded(true), 2500)
     return () => clearTimeout(fallback)
-  }, [])
+  }, [router])
 
   useEffect(() => {
     if (!loaded) return
-    const timer = setTimeout(() => setMounted(false), 550)
+    const timer = setTimeout(() => setMounted(false), 450)
     return () => clearTimeout(timer)
   }, [loaded])
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.data && e.data.type === 'VIGILANT_GO_LANDING') {
+        setStage('landing')
+      } else if (e.data && e.data.type === 'VIGILANT_GO_LOGIN') {
+        goToLogin()
+      }
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [goToLogin])
+
+  const showOverlay = mounted || navigating
 
   return (
     <div
@@ -30,86 +56,83 @@ export default function CoverPage() {
       }}
     >
       <style>{`
-        @keyframes v-spin {
-          to { transform: rotate(360deg); }
-        }
-        @keyframes v-pulse {
-          0%, 100% { opacity: 0.45; }
-          50% { opacity: 0.95; }
+        @keyframes v-dot-pop {
+          0%, 60%, 100% {
+            transform: translateY(0) scale(0.78);
+            opacity: 0.35;
+          }
+          28% {
+            transform: translateY(-7px) scale(1.22);
+            opacity: 1;
+          }
         }
       `}</style>
 
       <iframe
-        src="/cover/index.html"
+        src={stage === 'intro' ? '/intro-fabric/index.html' : '/cover/index.html?p=1&skip=1'}
         title="Vigilant"
-        onLoad={() => setTimeout(() => setLoaded(true), 350)}
+        onLoad={() => setTimeout(() => setLoaded(true), 300)}
         style={{
           width: '100%',
           height: '100%',
           border: 'none',
           display: 'block',
           opacity: loaded ? 1 : 0,
-          transition: 'opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1)',
+          transition: 'opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       />
 
-      {mounted && (
+      {showOverlay && (
         <div
           style={{
             position: 'fixed',
             inset: 0,
-            zIndex: 50,
+            zIndex: 9999,
             display: 'flex',
-            flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 20,
-            background: 'rgba(5, 4, 12, 0.72)',
-            backdropFilter: 'blur(28px) saturate(1.5)',
-            WebkitBackdropFilter: 'blur(28px) saturate(1.5)',
-            opacity: loaded ? 0 : 1,
-            pointerEvents: loaded ? 'none' : 'auto',
-            transition: 'opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1)',
-            fontFamily: '"Inter", "Helvetica Neue", Arial, system-ui, sans-serif',
+            background: navigating
+              ? 'rgba(4, 6, 14, 0.52)'
+              : 'rgba(5, 4, 12, 0.72)',
+            backdropFilter: 'blur(18px) saturate(1.6)',
+            WebkitBackdropFilter: 'blur(18px) saturate(1.6)',
+            opacity: navigating || !loaded ? 1 : 0,
+            pointerEvents: navigating || !loaded ? 'auto' : 'none',
+            transition: 'opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {/* Liquid-Glass Spinner Container */}
+          {/* Sleek Liquid-Glass Slab */}
           <div
             style={{
-              width: 68,
-              height: 68,
-              borderRadius: '50%',
-              display: 'grid',
-              placeItems: 'center',
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 12,
+              padding: '18px 34px',
+              borderRadius: 999,
+              background: 'rgba(255, 255, 255, 0.03)',
+              backdropFilter: 'blur(14px) saturate(1.8) brightness(1.08)',
+              WebkitBackdropFilter: 'blur(14px) saturate(1.8) brightness(1.08)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
               boxShadow:
-                'inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 16px 48px rgba(0, 0, 0, 0.6)',
+                'inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 18px 48px rgba(0, 0, 0, 0.55)',
             }}
           >
-            <div
-              style={{
-                width: 34,
-                height: 34,
-                borderRadius: '50%',
-                border: '2px solid rgba(255, 255, 255, 0.14)',
-                borderTopColor: 'rgba(255, 255, 255, 0.92)',
-                animation: 'v-spin 0.85s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite',
-              }}
-            />
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                style={{
+                  width: 9,
+                  height: 9,
+                  borderRadius: '50%',
+                  background: 'linear-gradient(180deg, #ffffff 0%, #94a3b8 100%)',
+                  boxShadow: '0 0 12px rgba(255, 255, 255, 0.45)',
+                  animation: 'v-dot-pop 1.05s cubic-bezier(0.22, 1, 0.36, 1) infinite',
+                  animationDelay: `${i * 0.16}s`,
+                }}
+              />
+            ))}
           </div>
-
-          <span
-            style={{
-              fontSize: 11.5,
-              fontWeight: 600,
-              letterSpacing: '0.26em',
-              color: 'rgba(255, 255, 255, 0.75)',
-              animation: 'v-pulse 1.6s ease-in-out infinite',
-            }}
-          >
-            VIGILANT
-          </span>
         </div>
       )}
     </div>

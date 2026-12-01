@@ -12,6 +12,35 @@
   const hintEl = document.getElementById("hint");
   const wordmarkEl = document.getElementById("heroWordmark");
   const root = document.documentElement;
+  if (new URLSearchParams(location.search).get("skip") === "1") {
+    document.body.classList.remove("locked");
+    document.body.classList.add("revealed");
+    root.style.setProperty("--p", "1");
+    if (coverEl) {
+      coverEl.style.display = "none";
+      coverEl.setAttribute("aria-hidden", "true");
+    }
+    if (hintEl) hintEl.style.display = "none";
+    const navEl = document.getElementById("nav");
+    if (navEl) navEl.classList.add("visible", "show");
+
+    const navGlass = document.querySelector(".nav-glass");
+    if (navGlass) {
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          navGlass.classList.toggle("visible", window.scrollY > 60);
+          ticking = false;
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+    return;
+  }
+
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const forced = parseFloat(new URLSearchParams(location.search).get("p"));
@@ -71,7 +100,7 @@
     float t = uTime;
     vec2 cp = vec2(uv.x * 1600.0, (1.0 - uv.y) * 1000.0);
 
-    vec3 col = vec3(0.012, 0.009, 0.030);
+    vec3 col = vec3(0.006, 0.018, 0.036);
 
     for (int i = 0; i < 13; i++) {
       float fi = float(i);
@@ -88,8 +117,8 @@
 
       if (dist < 0.0) {
         float k = clamp(1.0 - abs(fi - 7.0) / 7.5, 0.0, 1.0);
-        vec3 cDark = vec3(0.040, 0.016, 0.075);
-        vec3 cBase = mix(vec3(0.075, 0.030, 0.140), vec3(0.231, 0.059, 0.431), k);
+        vec3 cDark = vec3(0.012, 0.042, 0.082);
+        vec3 cBase = mix(vec3(0.020, 0.075, 0.145), vec3(0.022, 0.255, 0.475), k);
         float vt = clamp(q.y / 1000.0, 0.0, 1.0);
         vec3 cc = mix(cDark, cBase, smoothstep(0.0, 0.12, vt));
 
@@ -101,7 +130,7 @@
 
     /* pooled violet light behind the wordmark */
     float hd = length((uv - vec2(0.46, 0.50)) * vec2(uAspect * 0.86, 1.0));
-    col += vec3(0.055, 0.038, 0.115) * exp(-hd * hd * 4.2);
+    col += vec3(0.016, 0.078, 0.148) * exp(-hd * hd * 4.2);
 
     /* dark edges, deep bottom */
     float vd = length((uv - vec2(0.55, 0.52)) * vec2(1.28, 1.0));
@@ -177,7 +206,7 @@
     float lip = exp(-max(-d, 0.0) / 2.6);
     float meniscus = exp(-abs(d) / 1.9);
 
-    vec3 glassTint = mix(vec3(0.80, 0.855, 1.0), vec3(1.0), smoothstep(0.15, 0.92, uv.y));
+    vec3 glassTint = mix(vec3(0.925, 0.878, 0.790), vec3(0.950, 0.908, 0.825), smoothstep(0.15, 0.92, uv.y));
     vec3 textCol = glassTint;
     textCol += mix(vec3(0.85, 0.92, 1.0) * 0.55, vec3(1.0) * 0.30, portal) * rim;
     textCol += vec3(1.0) * meniscus * 0.10 * portal;
@@ -198,7 +227,7 @@
     pageCol += vec3(0.62, 0.72, 1.0) * spec * 1.25;
     pageCol += vec3(0.55, 0.75, 1.0) * caust * 0.35;
     vec2 pdl = p - uTextCenter;
-    pageCol += vec3(0.40, 0.32, 0.92) * exp(-dot(pdl, pdl) / (uTextSize.x * uTextSize.x * 0.55)) * (0.10 + 0.45 * portal);
+    pageCol += vec3(0.08, 0.56, 0.96) * exp(-dot(pdl, pdl) / (uTextSize.x * uTextSize.x * 0.55)) * (0.10 + 0.45 * portal);
     /* light passing through the thickness of the glass */
     pageCol *= 1.0 + (0.22 * (s.y - 0.45) + 0.05) * portal;
     pageCol *= mix(1.0, 1.06, portal);
@@ -583,7 +612,7 @@
   function makeSdf() {
     const cs = getComputedStyle(wordmarkEl);
     const family = cs.fontFamily || "Inter, sans-serif";
-    sdf = buildSDF("VIGILANT", family, 900, 190, -0.045);
+    sdf = buildSDF("Vigilant", family, 900, 190, -0.045);
     gl.useProgram(prog);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, sTex);
@@ -601,7 +630,7 @@
       window.setTimeout(finish, 1500);
       try {
         if (document.fonts && document.fonts.load) {
-          document.fonts.load("900 120px Inter").then(() => window.setTimeout(finish, 60), finish);
+          document.fonts.load("800 120px Inter").then(() => window.setTimeout(finish, 60), finish);
         } else {
           finish();
         }
